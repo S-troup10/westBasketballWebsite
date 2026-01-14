@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>About | West Basketball Newcastle</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+						colors: {
+							primary: '#10b981',
+							accent: '#06d6a0',
+							dark: '#0a0a0a',
+							darker: '#050505',
+							light: '#f8fafc',
+						},
+					},
+				},
+			};
+		</script>
+		<link rel="stylesheet" href="parallax-bg.css" />
+		<style>
+			body {
+				background: #0a0a0a;
+				color: #f8fafc;
+				overflow-x: hidden;
+			}
+			.glass {
+				background: rgba(255, 255, 255, 0.05);
+				backdrop-filter: blur(20px);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+			}
+			.gradient-text {
+				background: linear-gradient(135deg, #10b981 0%, #06d6a0 50%, #34d399 100%);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-clip: text;
+			}
+			.glow {
+				box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+			}
+			.btn-primary {
+				background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+				transition: all 0.3s ease;
+			}
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+			}
+			.card-hover {
+				transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			}
+			.card-hover:hover {
+				transform: translateY(-8px) scale(1.02);
+			}
+			.nav-blur {
+				background: rgba(10, 10, 10, 0.8);
+				backdrop-filter: blur(20px);
+			}
+			.section-fade {
+				opacity: 0;
+				transform: translateY(40px);
+				transition: all 0.8s ease-out;
+			}
+			.section-fade.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+			.image-card {
+				position: relative;
+				overflow: hidden;
+				border-radius: 24px;
+			}
+			.image-card img {
+				width: 100%;
+				height: auto;
+				max-height: 100%;
+				object-fit: contain;
+				background: #0a0a0a;
+				transition: transform 0.35s ease, filter 0.35s ease;
+			}
+			.image-card:hover img {
+				transform: scale(1.03);
+				filter: brightness(1.05);
+			}
+			.spotlight-card {
+				border-radius: 28px;
+				overflow: hidden;
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				background: rgba(6, 10, 14, 0.7);
+				box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+			}
+			.spotlight-media {
+				aspect-ratio: 4 / 3;
+				overflow: hidden;
+				background: #050505;
+			}
+			.spotlight-media img,
+			.spotlight-media video {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			.spotlight-body {
+				padding: 1.25rem 1.5rem 1.5rem;
+			}
+			.spotlight-role {
+				text-transform: uppercase;
+				letter-spacing: 0.2em;
+				font-size: 0.7rem;
+				color: rgba(255, 255, 255, 0.55);
+			}
+			.history-branch {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				gap: 3rem;
+			}
+			.history-branch__rail {
+				position: absolute;
+				left: calc(50% - 1px);
+				top: 0;
+				bottom: 0;
+				width: 2px;
+				background-image: linear-gradient(
+						to bottom,
+						rgba(255, 255, 255, 0),
+						rgba(16, 185, 129, 0.5) 35%,
+						rgba(255, 255, 255, 0.25) 55%,
+						rgba(16, 185, 129, 0.35) 75%,
+						rgba(255, 255, 255, 0)
+					),
+					repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25) 6px, transparent 6px, transparent 14px);
+				box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+				transform: translateY(0);
+				will-change: transform;
+			}
+			.history-branch__item {
+				position: relative;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+				align-items: center;
+			}
+			.history-branch__dot {
+				grid-column: 2;
+				width: 14px;
+				height: 14px;
+				border-radius: 999px;
+				background: #10b981;
+				box-shadow: 0 0 24px rgba(16, 185, 129, 0.6);
+				margin: 0 auto;
+			}
+			.history-branch__media-card,
+			.history-branch__text-card {
+				border-radius: 24px;
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				background: rgba(6, 10, 14, 0.65);
+				box-shadow: 0 25px 55px rgba(0, 0, 0, 0.35);
+				position: relative;
+				transition: transform 0.6s ease, opacity 0.6s ease;
+			}
+			.history-branch__media {
+				aspect-ratio: 16 / 9;
+				overflow: hidden;
+				background: #050505;
+				border-radius: 22px;
+			}
+			.history-branch__media img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transform: scale(1.02);
+			}
+			.history-branch__body {
+				padding: 1.25rem 1.5rem 1.5rem;
+			}
+			.history-branch__year {
+				text-transform: uppercase;
+				letter-spacing: 0.2em;
+				font-size: 0.75rem;
+				color: rgba(255, 255, 255, 0.55);
+			}
+			.history-branch__year--decade {
+				text-transform: none;
+			}
+			.history-branch__title {
+				font-size: 1.35rem;
+				font-weight: 600;
+				color: #f8fafc;
+				margin-top: 0.5rem;
+			}
+			.history-branch__text {
+				color: rgba(255, 255, 255, 0.6);
+				margin-top: 0.5rem;
+			}
+			.history-branch__card--left {
+				grid-column: 1;
+				justify-self: end;
+			}
+			.history-branch__card--right {
+				grid-column: 3;
+				justify-self: start;
+			}
+			.history-branch__card--left::after,
+			.history-branch__card--right::after {
+				content: '';
+				position: absolute;
+				top: 50%;
+				width: 72px;
+				height: 2px;
+				background: linear-gradient(90deg, rgba(16, 185, 129, 0.4), rgba(255, 255, 255, 0.2));
+				z-index: 2;
+			}
+			.history-branch__card--left::after {
+				right: -72px;
+			}
+			.history-branch__card--right::after {
+				left: -72px;
+			}
+			.history-branch__item {
+				opacity: 1;
+				transform: none;
+			}
+			.history-branch__item.is-visible {
+				opacity: 1;
+				transform: none;
+			}
+			.history-branch__media-card.size-wide {
+				max-width: 460px;
+			}
+			.history-branch__media-card.size-tall {
+				max-width: 360px;
+			}
+			.history-branch__media-card.size-square {
+				max-width: 320px;
+			}
+			.history-branch__media-card.size-tall .history-branch__media {
+				aspect-ratio: 3 / 4;
+			}
+			.history-branch__media-card.size-square .history-branch__media {
+				aspect-ratio: 1 / 1;
+			}
+			.history-branch__text-card.size-compact {
+				max-width: 360px;
+			}
+			.history-branch__text-card.size-roomy {
+				max-width: 460px;
+			}
+			.history-branch__text-card.size-roomy .history-branch__body {
+				padding: 1.5rem 1.75rem 1.75rem;
+			}
+			@media (max-width: 900px) {
+				.history-branch__rail {
+					left: 18px;
+				}
+				.history-branch__item {
+					grid-template-columns: 36px minmax(0, 1fr);
+					gap: 1.5rem;
+				}
+				.history-branch__dot {
+					grid-column: 1;
+				}
+				.history-branch__card--left,
+				.history-branch__card--right {
+					grid-column: 2;
+					justify-self: stretch;
+				}
+				.history-branch__card--left::after,
+				.history-branch__card--right::after {
+					display: none;
+				}
+			}
+			.float-slow {
+				animation: float 14s ease-in-out infinite;
+			}
+			.float-slower {
+				animation: float 18s ease-in-out infinite;
+			}
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-18px);
+				}
+			}
+		</style>
+	</head>
+	<body class="text-light min-h-screen">
+		<!-- Parallax background -->
+		<div aria-hidden="true" class="fixed inset-0 -z-50 overflow-hidden">
+			<!-- Base gradient wash -->
+			<div
+				class="absolute inset-0"
+				style="
+					background: radial-gradient(1200px 760px at 50% 12%, rgba(22, 163, 74, 0.12), transparent 58%),
+						radial-gradient(1000px 700px at 18% 82%, rgba(239, 68, 68, 0.1), transparent 58%),
+						radial-gradient(860px 640px at 86% 70%, rgba(22, 163, 74, 0.09), transparent 58%),
+						linear-gradient(to bottom, rgba(8, 14, 22, 0.55), rgba(5, 7, 10, 1));
+				"
+			></div>
+
+			<!-- Parallax scene -->
+			<div class="absolute inset-0" style="transform-style: preserve-3d; perspective: 900px">
+				<!-- Far -->
+				<div class="parallax-layer absolute inset-0 wave-field" data-depth="0.04" data-mode="float"></div>
+				<div class="parallax-layer absolute inset-0 fog-bands" data-depth="0.06" data-mode="float"></div>
+
+				<!-- Mid -->
+				<div class="parallax-layer absolute inset-0 nebula nebula-a" data-depth="0.12" data-mode="drift"></div>
+				<div class="parallax-layer absolute inset-0 nebula nebula-b" data-depth="0.18" data-mode="drift"></div>
+				<div class="parallax-layer absolute inset-0 chroma" data-depth="0.14" data-mode="float"></div>
+
+				<!-- Details -->
+				<div class="parallax-layer absolute inset-0 court-lines" data-depth="0.09" data-mode="locked"></div>
+				<div class="parallax-layer absolute inset-0 shafts" data-depth="0.20" data-mode="float"></div>
+				<div class="parallax-layer absolute inset-0 dust" data-depth="0.30" data-mode="grain"></div>
+
+				<!-- Bokeh smear layers -->
+				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-a" data-depth="0.76" data-mode="smear"></div>
+				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-b" data-depth="0.86" data-mode="smear"></div>
+
+				<!-- Foreground shards -->
+				<div
+					class="parallax-layer absolute left-[12%] top-[18%] h-52 w-52 rotate-12 rounded-[34px] opacity-[.10]"
+					data-depth="0.46"
+					data-mode="tilt"
+					style="
+						background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 62%);
+						border: 1px solid rgba(255, 255, 255, 0.1);
+					"
+				></div>
+
+				<div
+					class="parallax-layer absolute right-[14%] top-[32%] h-64 w-64 -rotate-12 rounded-[42px] opacity-[.085]"
+					data-depth="0.54"
+					data-mode="tilt"
+					style="background: linear-gradient(135deg, rgba(22, 163, 74, 0.18), transparent 70%); border: 1px solid rgba(255, 255, 255, 0.09)"
+				></div>
+
+				<div
+					class="parallax-layer absolute right-[30%] top-[62%] h-40 w-40 rotate-6 rounded-[28px] opacity-[.065]"
+					data-depth="0.60"
+					data-mode="tilt"
+					style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), transparent 74%); border: 1px solid rgba(255, 255, 255, 0.08)"
+				></div>
+
+				<!-- Spotlight sweep -->
+				<div
+					class="parallax-layer absolute -inset-x-28 top-[-48%] h-[190%] rotate-6 opacity-[.14]"
+					data-depth="0.24"
+					data-mode="float"
+					style="background: radial-gradient(closest-side at 50% 45%, rgba(255, 255, 255, 0.1), transparent 62%)"
+				></div>
+			</div>
+
+			<!-- Premium overlays (static) -->
+			<div class="absolute inset-0 streaks"></div>
+			<div class="absolute inset-0 grid-overlay"></div>
+			<div class="absolute inset-0 subgrid"></div>
+			<div class="absolute inset-0 noise"></div>
+			<div class="absolute inset-0 vignette"></div>
+
+			<div class="absolute inset-x-0 bottom-0 h-[36vh] bg-gradient-to-t from-black/85 via-black/22 to-transparent"></div>
+		</div>
+
+		<header class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5" id="site-nav"></header>
+
+		<main class="pt-24">
+			<section class="py-16 px-6 relative overflow-hidden">
+				<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade">
+						<span id="about-hero-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Our Story</span>
+						<h1 class="text-5xl md:text-6xl font-bold mt-4 mb-6">
+							<span id="about-hero-title">About</span> <span id="about-hero-highlight" class="gradient-text">West Basketball</span>
+						</h1>
+						<p id="about-intro" class="text-xl text-white/70 max-w-2xl leading-relaxed">
+							West Basketball Newcastle is one of the largest and oldest basketball clubs in Newcastle, with a history spanning 60 years.<br />
+							We provide opportunities for players aged U8 to U18 in healthy, safe, and fun basketball activities within a family-oriented
+							environment. Our club is run by a group of passionate and committed individuals who have overseen the club doubling in size
+							over the past five years. In 2025 we fielded 68 teams in the U12-U18 Winter Competition, and over 20 teams across the U8 and
+							U10 competitions.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="py-20 px-6 relative overflow-hidden">
+				<div class="absolute -left-28 top-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+				<div class="absolute right-0 top-28 w-[28rem] h-[28rem] bg-white/5 rounded-full blur-3xl float-slower"></div>
+				<div class="absolute left-1/3 bottom-0 w-[24rem] h-[24rem] bg-accent/10 rounded-full blur-3xl"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade mb-10 flex items-center gap-3">
+						<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+								></path>
+							</svg>
+						</div>
+						<h2 id="about-history-title" class="text-3xl md:text-4xl font-bold text-white">Our History</h2>
+					</div>
+					<div id="about-history" data-layout="branch-timeline" class="history-branch section-fade">
+						<div class="history-branch__rail" data-timeline-parallax="true" data-speed="0.08"></div>
+						<article class="history-branch__item history-branch__item--left">
+							<span class="history-branch__dot"></span>
+							<div class="history-branch__media-card history-branch__card--left size-wide">
+								<div class="history-branch__media">
+									<img src="images/prez.jpg" alt="Club milestone" loading="lazy" />
+								</div>
+							</div>
+							<div class="history-branch__text-card history-branch__card--right size-compact">
+								<div class="history-branch__body">
+									<p class="history-branch__year history-branch__year--decade">1960's</p>
+									<h3 class="history-branch__title">Club foundations</h3>
+									<p class="history-branch__text">
+										Built on local volunteers and a deep love of the game, West established a proud basketball home in Newcastle.
+									</p>
+								</div>
+							</div>
+						</article>
+						<article class="history-branch__item history-branch__item--right">
+							<span class="history-branch__dot"></span>
+							<div class="history-branch__text-card history-branch__card--left size-roomy">
+								<div class="history-branch__body">
+									<p class="history-branch__year history-branch__year--decade">1980's</p>
+									<h3 class="history-branch__title">Community growth</h3>
+									<p class="history-branch__text">
+										The club grew alongside families and schools, shaping a culture of inclusion, respect, and fair play.
+									</p>
+								</div>
+							</div>
+							<div class="history-branch__media-card history-branch__card--right size-square">
+								<div class="history-branch__media">
+									<img src="images/U12-Knights.jpg" alt="Club milestone" loading="lazy" />
+								</div>
+							</div>
+						</article>
+						<article class="history-branch__item history-branch__item--left">
+							<span class="history-branch__dot"></span>
+							<div class="history-branch__media-card history-branch__card--left size-tall">
+								<div class="history-branch__media">
+									<img src="images/mini-hoops.jpg" alt="Club milestone" loading="lazy" />
+								</div>
+							</div>
+							<div class="history-branch__text-card history-branch__card--right size-compact">
+								<div class="history-branch__body">
+									<p class="history-branch__year history-branch__year--decade">2000's</p>
+									<h3 class="history-branch__title">Pathways emerge</h3>
+									<p class="history-branch__text">
+										Structured junior programs created clear pathways from fundamentals into competitive and representative teams.
+									</p>
+								</div>
+							</div>
+						</article>
+						<article class="history-branch__item history-branch__item--right">
+							<span class="history-branch__dot"></span>
+							<div class="history-branch__text-card history-branch__card--left size-roomy">
+								<div class="history-branch__body">
+									<p class="history-branch__year">Today</p>
+									<h3 class="history-branch__title">Pride and momentum</h3>
+									<p class="history-branch__text">
+										West continues to expand its reach, celebrating effort, teamwork, and the strength of its club community.
+									</p>
+								</div>
+							</div>
+							<div class="history-branch__media-card history-branch__card--right size-wide">
+								<div class="history-branch__media">
+									<img src="images/prezq.jpg" alt="Club milestone" loading="lazy" />
+								</div>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="px-6">
+				<div class="max-w-6xl mx-auto">
+					<div class="section-fade">
+						<div id="values" class="glass rounded-3xl p-6 md:p-8">
+							<div class="flex items-center gap-3 mb-4">
+								<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+									<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+										></path>
+									</svg>
+								</div>
+								<h2 id="about-values-title" class="text-2xl font-bold text-white">West Values</h2>
+							</div>
+							<div class="space-y-4 text-white/70 leading-relaxed">
+								<div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/50">
+									<span class="text-primary font-semibold tracking-[0.2em]">Vision and Values Summary</span>
+									<a
+										id="about-values-link"
+										href="https://example.com/west-basketball-vision-values.pdf"
+										class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-white/70 hover:text-white transition-colors"
+									>
+										<span id="about-values-link-label">Full document</span>
+										<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M14 3h7m0 0v7m0-7L10 14m-4 7h12a2 2 0 002-2V9a2 2 0 00-2-2h-3"
+											></path>
+										</svg>
+									</a>
+								</div>
+								<ul id="about-values" class="grid md:grid-cols-3 gap-3">
+									<li class="px-4 py-3 rounded-xl glass text-white">Inclusive, safe, and welcoming basketball for juniors and families.</li>
+									<li class="px-4 py-3 rounded-xl glass text-white">
+										Shared responsibility for fair play, positive conduct, and development.
+									</li>
+									<li class="px-4 py-3 rounded-xl glass text-white">
+										Respect for Aboriginal and Torres Strait Islander peoples and our wider community.
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="about-faqs" class="py-16 px-6 relative overflow-hidden hidden">
+				<div class="absolute -right-24 top-12 w-80 h-80 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+				<div class="absolute left-0 bottom-0 w-96 h-96 bg-white/5 rounded-full blur-3xl float-slower"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade mb-10 space-y-3">
+						<span id="about-faq-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">FAQs</span>
+						<h2 id="about-faq-title" class="text-3xl md:text-4xl font-bold text-white">Frequently Asked Questions</h2>
+						<p id="about-faq-subtitle" class="text-white/60 leading-relaxed max-w-2xl"></p>
+					</div>
+					<div id="about-faq-list" class="grid md:grid-cols-2 gap-6 section-fade"></div>
+				</div>
+			</section>
+
+			<section class="py-16 px-6 relative overflow-hidden">
+				<div class="absolute -left-16 top-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+				<div class="absolute -right-20 bottom-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl float-slower"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade text-center space-y-3 mb-12">
+						<span id="about-awards-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">2025 Season</span>
+						<h2 class="text-4xl md:text-5xl font-bold text-white">
+							<span id="about-awards-title" class="gradient-text">Awards &amp; Results</span>
+						</h2>
+						<p id="about-awards-subtitle" class="text-white/60 max-w-3xl mx-auto">Celebrating our people and teams from the 2025 season.</p>
+					</div>
+					<div id="about-awards-blocks" data-layout="awards" class="section-fade space-y-6">
+						<div class="grid md:grid-cols-2 gap-6">
+							<article class="glass card-hover rounded-3xl p-6 space-y-4 h-full text-left">
+								<span
+									class="inline-flex items-center text-xs uppercase tracking-[0.2em] text-primary bg-primary/10 border border-primary/30 rounded-full px-3 py-1"
+									>Awards</span
+								>
+								<h3 class="text-2xl font-bold text-white">Celebrating our People</h3>
+								<p class="text-white/60 leading-relaxed">Congratulations to the 2025 winners of our perpetual awards.</p>
+								<div class="space-y-3 text-sm">
+									<div class="flex items-center justify-between gap-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+										<span class="text-white/70">Al Herrington Volunteer of the Year</span>
+										<span class="text-primary font-semibold">Peta Rafty</span>
+									</div>
+									<div class="flex items-center justify-between gap-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+										<span class="text-white/70">Junior Club Person of the Year</span>
+										<span class="text-primary font-semibold">Poppy Harman</span>
+									</div>
+									<div class="flex items-center justify-between gap-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+										<span class="text-white/70">Karen Audet Club Person of the Year</span>
+										<span class="text-primary font-semibold">Wendy Blackmore</span>
+									</div>
+									<div class="flex items-center justify-between gap-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+										<span class="text-white/70">Eric Harvey Junior Coach of the Year</span>
+										<span class="text-primary font-semibold">Kiara Barr</span>
+									</div>
+									<div class="flex items-center justify-between gap-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+										<span class="text-white/70">Club Coach of the Year</span>
+										<span class="text-primary font-semibold">Angelo Iosif</span>
+									</div>
+								</div>
+							</article>
+							<article class="glass card-hover rounded-3xl p-6 space-y-4 h-full text-left">
+								<span
+									class="inline-flex items-center text-xs uppercase tracking-[0.2em] text-primary bg-primary/10 border border-primary/30 rounded-full px-3 py-1"
+									>2025 Season</span
+								>
+								<h3 class="text-2xl font-bold text-white">2025 Wrap-up</h3>
+								<p class="text-white/60 leading-relaxed">
+									68 teams competed in the Winter Club Competition, with 23 teams reaching the Grand Final and 10 champions.
+								</p>
+								<ul class="space-y-2 text-sm text-white/70 list-disc list-inside">
+									<li>68 teams across the Winter Competition</li>
+									<li>23 teams reached the Grand Final</li>
+									<li>10 teams crowned champions</li>
+								</ul>
+							</article>
+						</div>
+						<div class="glass rounded-3xl p-6 md:p-8">
+							<div class="grid lg:grid-cols-2 gap-8">
+								<div class="space-y-4">
+									<div class="flex items-center gap-3">
+										<span
+											class="inline-flex items-center text-xs uppercase tracking-[0.2em] text-primary bg-primary/10 border border-primary/30 rounded-full px-3 py-1"
+											>Champions</span
+										>
+										<h3 class="text-2xl font-bold text-white">2025 Winners</h3>
+									</div>
+									<p class="text-white/60 leading-relaxed">Winter Competition champions.</p>
+									<div class="grid sm:grid-cols-2 gap-2 text-sm">
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U12 Div5</span>
+											<span class="text-white font-semibold">West Kings</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div2</span>
+											<span class="text-white font-semibold">West Golden Eagles</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div3</span>
+											<span class="text-white font-semibold">West Gems</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div3</span>
+											<span class="text-white font-semibold">West Speedies</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div4</span>
+											<span class="text-white font-semibold">West Blazers</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div2</span>
+											<span class="text-white font-semibold">West Bulls</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div3</span>
+											<span class="text-white font-semibold">West Rollers</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div4</span>
+											<span class="text-white font-semibold">West Clippers</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div6</span>
+											<span class="text-white font-semibold">West Jayhawks</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div1</span>
+											<span class="text-white font-semibold">West Titans</span>
+										</div>
+									</div>
+								</div>
+								<div class="space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+									<div class="flex items-center gap-3">
+										<span
+											class="inline-flex items-center text-xs uppercase tracking-[0.2em] text-primary bg-primary/10 border border-primary/30 rounded-full px-3 py-1"
+											>Finalists</span
+										>
+										<h3 class="text-2xl font-bold text-white">2025 Runners Up</h3>
+									</div>
+									<p class="text-white/60 leading-relaxed">Grand Finalists finishing runners up.</p>
+									<div class="grid sm:grid-cols-2 gap-2 text-sm">
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U12 Div1</span>
+											<span class="text-white font-semibold">West Mystics</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U12 Div3</span>
+											<span class="text-white font-semibold">West Pirates</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div1</span>
+											<span class="text-white font-semibold">West Vikings</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U14 Div5</span>
+											<span class="text-white font-semibold">West Wolverines</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div1</span>
+											<span class="text-white font-semibold">West Flyers</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div2</span>
+											<span class="text-white font-semibold">West Gladiators</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div3</span>
+											<span class="text-white font-semibold">West Rockets</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U16 Div4</span>
+											<span class="text-white font-semibold">West Lynx</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div2</span>
+											<span class="text-white font-semibold">West Magic</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div3</span>
+											<span class="text-white font-semibold">West Flames</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div3</span>
+											<span class="text-white font-semibold">West Rebounders</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div4</span>
+											<span class="text-white font-semibold">West Rangers</span>
+										</div>
+										<div class="flex items-center justify-between gap-3 rounded-full bg-white/5 border border-white/10 px-4 py-2">
+											<span class="text-xs uppercase tracking-wide text-white/50">U18 Div5</span>
+											<span class="text-white font-semibold">West Chiefs</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="py-16 px-6 relative overflow-hidden">
+				<div class="absolute -left-10 top-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+				<div class="absolute -right-10 bottom-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl float-slower"></div>
+				<div class="max-w-6xl mx-auto relative space-y-8">
+					<div class="section-fade flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+						<div>
+							<span id="about-extra-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Spotlight</span>
+							<h2 id="about-extra-title" class="text-3xl md:text-4xl font-bold text-white mt-3">Community Highlights</h2>
+						</div>
+						<p id="about-extra-text" class="text-white/70 leading-relaxed max-w-2xl">
+							Highlights from players, coaches, and volunteers who shape the West Basketball community.
+						</p>
+					</div>
+					<div id="about-spotlight-list" class="grid md:grid-cols-2 gap-6 section-fade">
+						<article class="spotlight-card">
+							<div class="spotlight-media">
+								<img src="images/U12-Knights.jpg" alt="Spotlight highlight" loading="lazy" />
+							</div>
+							<div class="spotlight-body">
+								<span class="spotlight-role">Player</span>
+								<h3 class="text-xl font-semibold text-white mt-2">Alex Carter</h3>
+								<p class="text-white/60 mt-3">
+									A calm leader on court, Alex helps set the standard for effort and teamwork in every training session.
+								</p>
+							</div>
+						</article>
+						<article class="spotlight-card">
+							<div class="spotlight-media">
+								<img src="images/prez.jpg" alt="Spotlight highlight" loading="lazy" />
+							</div>
+							<div class="spotlight-body">
+								<span class="spotlight-role">Coach</span>
+								<h3 class="text-xl font-semibold text-white mt-2">Taylor Nguyen</h3>
+								<p class="text-white/60 mt-3">
+									Taylor brings energy and structure to training, ensuring every athlete grows in confidence and skill.
+								</p>
+							</div>
+						</article>
+						<article class="spotlight-card">
+							<div class="spotlight-media">
+								<img src="images/prezq.jpg" alt="Spotlight highlight" loading="lazy" />
+							</div>
+							<div class="spotlight-body">
+								<span class="spotlight-role">Volunteer</span>
+								<h3 class="text-xl font-semibold text-white mt-2">Jordan Lee</h3>
+								<p class="text-white/60 mt-3">
+									Jordan keeps game day running smoothly and is the friendly face that families rely on each weekend.
+								</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="px-6 relative">
+				<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade">
+						<div class="glass rounded-3xl p-8 md:p-12">
+							<div class="flex items-center gap-3 mb-6">
+								<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+									<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+										></path>
+									</svg>
+								</div>
+								<h2 id="about-life-title" class="text-2xl font-bold text-white">Life Members</h2>
+							</div>
+							<p id="about-life-description" class="text-white/60 mb-6">Honouring the people who have shaped West Basketball.</p>
+							<div id="about-life-members" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+								<article class="group glass rounded-2xl overflow-hidden border border-white/10">
+									<div class="aspect-[4/5] overflow-hidden bg-black/40">
+										<img
+											src="images/life-member.jpg"
+											alt="Andrew Smith"
+											class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+											loading="lazy"
+										/>
+									</div>
+									<div class="p-4">
+										<h3 class="text-lg font-semibold text-white">Andrew Smith</h3>
+										<p class="text-sm text-white/60 mt-2">
+											Andrew has been a steady hand behind the scenes, supporting junior development and club growth year after year.
+										</p>
+									</div>
+								</article>
+								<article class="group glass rounded-2xl overflow-hidden border border-white/10">
+									<div class="aspect-[4/5] overflow-hidden bg-black/40">
+										<img
+											src="images/life-member.jpg"
+											alt="Karen Audet"
+											class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+											loading="lazy"
+										/>
+									</div>
+									<div class="p-4">
+										<h3 class="text-lg font-semibold text-white">Karen Audet</h3>
+										<p class="text-sm text-white/60 mt-2">
+											Karen is known for her tireless volunteering and her commitment to a welcoming club culture for every family.
+										</p>
+									</div>
+								</article>
+								<article class="group glass rounded-2xl overflow-hidden border border-white/10">
+									<div class="aspect-[4/5] overflow-hidden bg-black/40">
+										<img
+											src="images/life-member.jpg"
+											alt="Eric Harvey"
+											class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+											loading="lazy"
+										/>
+									</div>
+									<div class="p-4">
+										<h3 class="text-lg font-semibold text-white">Eric Harvey</h3>
+										<p class="text-sm text-white/60 mt-2">
+											Eric has guided countless players and coaches, championing high standards and a love for the game.
+										</p>
+									</div>
+								</article>
+								<article class="group glass rounded-2xl overflow-hidden border border-white/10">
+									<div class="aspect-[4/5] overflow-hidden bg-black/40">
+										<img
+											src="images/life-member.jpg"
+											alt="Larry Davidson"
+											class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+											loading="lazy"
+										/>
+									</div>
+									<div class="p-4">
+										<h3 class="text-lg font-semibold text-white">Larry Davidson</h3>
+										<p class="text-sm text-white/60 mt-2">
+											Larry has played a key role in keeping the club strong, mentoring teams and supporting community initiatives.
+										</p>
+									</div>
+								</article>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="contact" class="py-16 px-6">
+				<div class="max-w-4xl mx-auto section-fade">
+					<div class="glass glow rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+						<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl float-slow"></div>
+						<div class="relative">
+							<span id="about-contact-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Get in Touch</span>
+							<h2 class="text-4xl font-bold mt-4 mb-6">
+								<span id="about-contact-title">Contact</span> <span id="about-contact-highlight" class="gradient-text">Us</span>
+							</h2>
+							<p id="about-contact-desc" class="text-white/70 mb-8 max-w-lg mx-auto">
+								Have questions about joining, volunteering, or sponsoring? We'd love to hear from you.
+							</p>
+							<button
+								id="about-contact-cta"
+								type="button"
+								data-contact-trigger="true"
+								class="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-semibold contact-modal-trigger"
+							>
+								Send us a message
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+									></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="border-t border-white/10 bg-darker" id="site-footer"></footer>
+
+		<script src="data.js"></script>
+		<script src="common.js"></script>
+		<script>
+			document.addEventListener('DOMContentLoaded', () => {
+				renderNav('about');
+				renderFooter();
+				renderAboutDetails();
+				initHistoryMotion();
+				initContactModal();
+
+				const fadeSections = document.querySelectorAll('.section-fade');
+				if ('IntersectionObserver' in window) {
+					const observer = new IntersectionObserver(
+						(entries) => {
+							entries.forEach((entry) => {
+								if (entry.isIntersecting) entry.target.classList.add('visible');
+							});
+						},
+						{ threshold: 0.1 }
+					);
+
+					fadeSections.forEach((el) => observer.observe(el));
+				} else {
+					fadeSections.forEach((el) => el.classList.add('visible'));
+				}
+			});
+
+			window.addEventListener('sitecontent:updated', () => {
+				renderNav('about');
+				renderFooter();
+				renderAboutDetails();
+				initHistoryMotion();
+				initContactModal();
+			});
+
+			function initHistoryMotion() {
+				const container = document.getElementById('about-history');
+				if (!container || container.dataset.layout !== 'branch-timeline') return;
+				const items = Array.from(container.querySelectorAll('.history-branch__item'));
+				const parallaxElements = Array.from(container.querySelectorAll('[data-timeline-parallax="true"]'));
+				if (!items.length) return;
+
+				if (window.historyBranchObserver) {
+					window.historyBranchObserver.disconnect();
+				}
+				const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (prefersReduced || !parallaxElements.length) return;
+
+				if (window.historyBranchParallaxHandlers) {
+					window.removeEventListener('scroll', window.historyBranchParallaxHandlers.onScroll);
+					window.removeEventListener('resize', window.historyBranchParallaxHandlers.onResize);
+				}
+
+				let rafId = null;
+				const updateParallax = () => {
+					rafId = null;
+					const viewportMid = window.innerHeight * 0.5;
+					parallaxElements.forEach((el) => {
+						const speed = Number(el.dataset.speed || 0.08);
+						const rect = el.getBoundingClientRect();
+						const offset = (viewportMid - (rect.top + rect.height / 2)) * speed;
+						const clamped = Math.max(-24, Math.min(24, offset));
+						el.style.transform = `translateY(${clamped}px)`;
+					});
+				};
+				const onScroll = () => {
+					if (rafId) return;
+					rafId = requestAnimationFrame(updateParallax);
+				};
+				const onResize = () => {
+					onScroll();
+				};
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onResize);
+				window.historyBranchParallaxHandlers = { onScroll, onResize };
+				updateParallax();
+			}
+		</script>
+	</body>
+</html>

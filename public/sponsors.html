@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsors | West Basketball Newcastle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            primary: '#10b981',
+            accent: '#06d6a0',
+            dark: '#0a0a0a',
+            darker: '#050505',
+            light: '#f8fafc'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="parallax-bg.css" />
+  <style>
+    body { background: #0a0a0a; color: #f8fafc; overflow-x: hidden; }
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+    .gradient-text { background: linear-gradient(135deg, #10b981 0%, #06d6a0 50%, #34d399 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glow { box-shadow: 0 0 40px rgba(16,185,129, 0.3); }
+    .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); transition: all 0.3s ease; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(16,185,129, 0.4); }
+    .card-hover { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .card-hover:hover { transform: translateY(-8px) scale(1.02); }
+    .nav-blur { background: rgba(10,10,10,0.8); backdrop-filter: blur(20px); }
+    .section-fade { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .section-fade.visible { opacity: 1; transform: translateY(0); }
+    .float-slow { animation: float 14s ease-in-out infinite; }
+    .float-slower { animation: float 18s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+  </style>
+</head>
+<body class="text-light min-h-screen">
+  <!-- Parallax background -->
+  <div aria-hidden="true" class="fixed inset-0 -z-50 overflow-hidden">
+    <!-- Base gradient wash -->
+    <div class="absolute inset-0"
+      style="background:
+        radial-gradient(1200px 760px at 50% 12%, rgba(22,163,74,.12), transparent 58%),
+        radial-gradient(1000px 700px at 18% 82%, rgba(239,68,68,.10), transparent 58%),
+        radial-gradient(860px 640px at 86% 70%, rgba(22,163,74,.09), transparent 58%),
+        linear-gradient(to bottom, rgba(8,14,22,.55), rgba(5,7,10,1));">
+    </div>
+
+    <!-- Parallax scene -->
+    <div class="absolute inset-0" style="transform-style:preserve-3d; perspective: 900px;">
+      <!-- Far -->
+      <div class="parallax-layer absolute inset-0 wave-field" data-depth="0.04" data-mode="float"></div>
+      <div class="parallax-layer absolute inset-0 fog-bands" data-depth="0.06" data-mode="float"></div>
+
+      <!-- Mid -->
+      <div class="parallax-layer absolute inset-0 nebula nebula-a" data-depth="0.12" data-mode="drift"></div>
+      <div class="parallax-layer absolute inset-0 nebula nebula-b" data-depth="0.18" data-mode="drift"></div>
+      <div class="parallax-layer absolute inset-0 chroma" data-depth="0.14" data-mode="float"></div>
+
+      <!-- Details -->
+      <div class="parallax-layer absolute inset-0 court-lines" data-depth="0.09" data-mode="locked"></div>
+      <div class="parallax-layer absolute inset-0 shafts" data-depth="0.20" data-mode="float"></div>
+      <div class="parallax-layer absolute inset-0 dust" data-depth="0.30" data-mode="grain"></div>
+
+      <!-- Bokeh smear layers -->
+      <div class="parallax-layer absolute inset-0 bokeh-smear bokeh-a" data-depth="0.76" data-mode="smear"></div>
+      <div class="parallax-layer absolute inset-0 bokeh-smear bokeh-b" data-depth="0.86" data-mode="smear"></div>
+
+      <!-- Foreground shards -->
+      <div class="parallax-layer absolute left-[12%] top-[18%] h-52 w-52 rotate-12 rounded-[34px] opacity-[.10]"
+           data-depth="0.46" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(255,255,255,.16), transparent 62%);
+                  border: 1px solid rgba(255,255,255,.10);">
+      </div>
+
+      <div class="parallax-layer absolute right-[14%] top-[32%] h-64 w-64 -rotate-12 rounded-[42px] opacity-[.085]"
+           data-depth="0.54" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(22,163,74,.18), transparent 70%);
+                  border: 1px solid rgba(255,255,255,.09);">
+      </div>
+
+      <div class="parallax-layer absolute right-[30%] top-[62%] h-40 w-40 rotate-6 rounded-[28px] opacity-[.065]"
+           data-depth="0.60" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(239,68,68,.14), transparent 74%);
+                  border: 1px solid rgba(255,255,255,.08);">
+      </div>
+
+      <!-- Spotlight sweep -->
+      <div class="parallax-layer absolute -inset-x-28 top-[-48%] h-[190%] rotate-6 opacity-[.14]"
+           data-depth="0.24" data-mode="float"
+           style="background: radial-gradient(closest-side at 50% 45%, rgba(255,255,255,.10), transparent 62%);">
+      </div>
+    </div>
+
+    <!-- Premium overlays (static) -->
+    <div class="absolute inset-0 streaks"></div>
+    <div class="absolute inset-0 grid-overlay"></div>
+    <div class="absolute inset-0 subgrid"></div>
+    <div class="absolute inset-0 noise"></div>
+    <div class="absolute inset-0 vignette"></div>
+
+    <div class="absolute inset-x-0 bottom-0 h-[36vh] bg-gradient-to-t from-black/85 via-black/22 to-transparent"></div>
+  </div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5" id="site-nav"></header>
+
+  <main class="pt-24">
+    <section class="py-16 px-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+      <div class="max-w-5xl mx-auto relative">
+        <div class="section-fade">
+          <span id="sponsors-hero-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Partners</span>
+          <h1 class="text-5xl md:text-6xl font-bold mt-4 mb-6">
+            <span id="sponsors-hero-title">Sponsor</span> <span id="sponsors-hero-highlight" class="gradient-text">West Basketball</span>
+          </h1>
+          <p id="sponsors-hero-desc" class="text-xl text-white/70 max-w-2xl">We currently have an exciting opportunity for sponsors to come on board for our 2026-2028 seasons to have their logo featured on our new playing uniforms - great exposure being aligned to one of the largest basketball clubs in Newcastle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-6">
+      <div class="max-w-5xl mx-auto section-fade">
+        <div id="sponsor-page-logos" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <a href="https://iathletic.com.au" class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110" aria-label="iAthletic">
+            <img src="https://dummyimage.com/240x110/0f172a/22d3ee&text=iAthletic" alt="iAthletic" class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all" />
+          </a>
+          <a href="https://example.com" class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110" aria-label="West Group">
+            <img src="https://dummyimage.com/240x110/0f172a/34d399&text=West+Group" alt="West Group" class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all" />
+          </a>
+          <a href="https://example.com" class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110" aria-label="Major Uniform Sponsors (TBC)">
+            <img src="https://dummyimage.com/240x110/0f172a/f59e0b&text=Major+Sponsors+TBC" alt="Major Uniform Sponsors (TBC)" class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-6">
+      <div class="max-w-4xl mx-auto section-fade">
+        <div class="glass glow rounded-3xl p-8 md:p-12 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl float-slow"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 bg-accent/20 rounded-full blur-3xl float-slower"></div>
+          <div class="relative grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <span id="sponsors-cta-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Partner With Us</span>
+              <h2 class="text-4xl font-bold mt-4 mb-6"><span id="sponsors-cta-title">Become a</span> <span id="sponsors-cta-highlight" class="gradient-text">Sponsor</span></h2>
+              <p id="sponsors-cta-desc" class="text-white/70 mb-6">We'd love to talk to any interested businesses and are open to discuss uniform sponsorship options or any other mutually beneficial sponsorships arrangements. It's an exciting time for our club and we look forward to taking the court in 2026 in our updated uniforms while helping to promote businesses with similar community spirit and values. Please reach out to discuss further and we will be in touch.</p>
+              <a id="sponsors-cta-button" href="about.html#contact" data-contact-trigger="true" class="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-semibold contact-modal-trigger">
+                Contact us
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+              </a>
+            </div>
+            <div id="sponsors-features" class="grid grid-cols-2 gap-4">
+              <div class="glass rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <p class="text-sm text-white/80 font-medium">Uniform Provider: iAthletic</p>
+              </div>
+              <div class="glass rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <p class="text-sm text-white/80 font-medium">Major uniform sponsors: TBC - please reach out to discuss sponsorship opportunities</p>
+              </div>
+              <div class="glass rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <p class="text-sm text-white/80 font-medium">Minor uniform sponsor: West Group</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-darker" id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    function renderSponsorsCopy() {
+      if (!hasOverrides()) return;
+      const page = window.siteContent.pages?.sponsors ?? {};
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value ?? "";
+      };
+      const arrow = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>';
+      setText("sponsors-hero-tag", page.heroTag);
+      setText("sponsors-hero-title", page.heroTitle);
+      setText("sponsors-hero-highlight", page.heroHighlight);
+      setText("sponsors-hero-desc", page.heroDescription);
+      setText("sponsors-cta-tag", page.ctaTag);
+      setText("sponsors-cta-title", page.ctaTitle);
+      setText("sponsors-cta-highlight", page.ctaHighlight);
+      setText("sponsors-cta-desc", page.ctaDescription);
+      const ctaBtn = document.getElementById("sponsors-cta-button");
+      if (ctaBtn) {
+        ctaBtn.innerHTML = `${page.ctaLabel || "Get in touch"} ${arrow}`;
+        ctaBtn.href = page.ctaHref || "mailto:sponsorship@westbasketball.com.au";
+        ctaBtn.setAttribute("data-contact-trigger", "true");
+        ctaBtn.classList.add("contact-modal-trigger");
+      }
+      const features = document.getElementById("sponsors-features");
+      if (features) {
+        features.innerHTML = (page.features || [])
+          .map(
+            (feature) => `
+            <div class="glass rounded-2xl p-4 text-center">
+              <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              </div>
+              <p class="text-sm text-white/80 font-medium">${feature}</p>
+            </div>
+          `
+          )
+          .join("\n");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNav('sponsors');
+      renderFooter();
+      initContactModal();
+      renderSponsors('sponsor-page-logos');
+      renderSponsorsCopy();
+      
+      const fadeSections = document.querySelectorAll('.section-fade');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.1 });
+
+        fadeSections.forEach(el => observer.observe(el));
+      } else {
+        fadeSections.forEach(el => el.classList.add('visible'));
+      }
+    });
+
+    window.addEventListener('sitecontent:updated', () => {
+      renderNav('sponsors');
+      renderFooter();
+      initContactModal();
+      renderSponsors('sponsor-page-logos');
+      renderSponsorsCopy();
+    });
+  </script>
+</body>
+</html>

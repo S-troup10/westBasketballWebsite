@@ -1,20 +1,1279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
-	</head>
-	<body>
-		<h1 id="heading"></h1>
+		<title>West Basketball Newcastle</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+		<link rel="preload" as="image" href="images/U14-West-Raiders.jpg" />
+		<script src="https://cdn.tailwindcss.com"></script>
 		<script>
-			fetch('/message')
-				.then((resp) => resp.text())
-				.then((text) => {
-					const h1 = document.getElementById('heading');
-					h1.textContent = text;
-				});
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+						colors: {
+							primary: '#10b981',
+							accent: '#06d6a0',
+							dark: '#0a0a0a',
+							darker: '#050505',
+							light: '#f8fafc',
+						},
+					},
+				},
+			};
+		</script>
+		<link rel="stylesheet" href="parallax-bg.css" />
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				background: #0a0a0a;
+				color: #f8fafc;
+				overflow-x: hidden;
+			}
+
+			.parallax-hero {
+				position: relative;
+				height: 100vh;
+				min-height: 700px;
+				overflow: hidden;
+			}
+
+			@supports (content-visibility: auto) {
+				.lazy-section {
+					content-visibility: auto;
+					contain-intrinsic-size: 800px 1000px;
+				}
+			}
+
+			.parallax-bg {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 120%;
+				background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+				z-index: 0;
+			}
+
+			.parallax-image {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 120%;
+				object-fit: cover;
+				object-position: center;
+				opacity: 0.4;
+				z-index: 1;
+				will-change: transform;
+				transform: translateY(0);
+			}
+
+			@media (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) {
+				.parallax-image {
+					transform: translateY(0) !important;
+				}
+			}
+
+			.parallax-overlay {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: linear-gradient(to bottom, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.5) 50%, rgba(10, 10, 10, 0.95) 100%);
+				z-index: 2;
+			}
+
+			.parallax-bottom-fade {
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 45%;
+				background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.55) 55%, rgba(5, 5, 5, 0) 100%);
+				pointer-events: none;
+				z-index: 2;
+			}
+
+			.hero-content {
+				position: relative;
+				z-index: 3;
+			}
+
+			.glass {
+				background: rgba(255, 255, 255, 0.05);
+				backdrop-filter: blur(20px);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.glass-dark {
+				background: rgba(0, 0, 0, 0.3);
+				backdrop-filter: blur(20px);
+				border: 1px solid rgba(255, 255, 255, 0.05);
+			}
+
+			.gradient-text {
+				background: linear-gradient(135deg, #10b981 0%, #06d6a0 50%, #34d399 100%);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-clip: text;
+			}
+
+			.glow {
+				box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+			}
+
+			.glow-text {
+				text-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+			}
+
+			.btn-primary {
+				background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+				transition: all 0.3s ease;
+			}
+
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+			}
+
+			.btn-secondary {
+				background: rgba(255, 255, 255, 0.1);
+				border: 1px solid rgba(255, 255, 255, 0.2);
+				transition: all 0.3s ease;
+			}
+
+			.btn-secondary:hover {
+				background: rgba(255, 255, 255, 0.15);
+				border-color: #10b981;
+				transform: translateY(-2px);
+			}
+
+			.card-hover {
+				transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			}
+
+			.card-hover:hover {
+				transform: translateY(-8px) scale(1.02);
+			}
+
+			.stat-card {
+				background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 214, 160, 0.05) 100%);
+				border: 1px solid rgba(16, 185, 129, 0.2);
+			}
+
+			.programs-section {
+				position: relative;
+				isolation: isolate;
+			}
+
+			.programs-backdrop {
+				position: absolute;
+				inset: -140px 0 -120px;
+				background: radial-gradient(900px 280px at 10% 0%, rgba(16, 185, 129, 0.18), transparent 65%),
+					radial-gradient(900px 280px at 90% 15%, rgba(239, 68, 68, 0.14), transparent 70%),
+					linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%);
+				opacity: 0.65;
+				pointer-events: none;
+				z-index: 0;
+			}
+
+			.section-top-fade {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 0;
+				height: 160px;
+				background: linear-gradient(to bottom, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.6) 45%, rgba(5, 5, 5, 0) 100%);
+				pointer-events: none;
+				z-index: 0;
+			}
+
+			.programs-section .max-w-6xl {
+				z-index: 1;
+			}
+
+			.programs-showcase {
+				position: relative;
+				z-index: 1;
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 24px;
+			}
+
+			.news-card {
+				transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+			}
+			.news-card:hover {
+				transform: translateY(-1px);
+				border-color: rgba(255, 255, 255, 0.16);
+				box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+			}
+			.news-card__meta {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+				font-size: 0.7rem;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.5);
+			}
+			.news-card__dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 999px;
+				background: #10b981;
+				box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+			}
+			.news-card__media img {
+				transition: transform 0.35s ease;
+			}
+			.news-card:hover .news-card__media img {
+				transform: scale(1.01);
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.news-card,
+				.news-card__media img {
+					transition: none;
+				}
+				.news-card:hover {
+					transform: none;
+				}
+			}
+
+			.program-tile {
+				position: relative;
+				border-radius: 24px;
+				display: flex;
+				flex-direction: column;
+				overflow: hidden;
+				background: rgba(7, 10, 14, 0.85);
+				color: #f8fafc;
+				text-decoration: none;
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+				transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+			}
+
+			.program-tile:hover {
+				transform: translateY(-3px);
+				border-color: rgba(16, 185, 129, 0.22);
+				box-shadow: 0 20px 42px rgba(0, 0, 0, 0.4), 0 0 18px rgba(16, 185, 129, 0.05);
+			}
+
+			.program-tile__image {
+				width: 100%;
+				height: 180px;
+				object-fit: cover;
+				display: block;
+				filter: saturate(1.05);
+			}
+
+			.program-tile__body {
+				padding: 20px 22px 24px;
+				display: grid;
+				gap: 12px;
+			}
+
+			.program-tile__kicker {
+				font-size: 12px;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.55);
+			}
+
+			.program-tile__title {
+				font-size: 22px;
+				font-weight: 800;
+				letter-spacing: -0.02em;
+			}
+
+			.program-tile__summary {
+				color: rgba(255, 255, 255, 0.72);
+				line-height: 1.65;
+			}
+
+			.program-tile__cta {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 12px;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.7);
+			}
+
+			@media (max-width: 1100px) {
+				.programs-showcase {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+
+			@media (max-width: 720px) {
+				.programs-showcase {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.section-fade {
+				opacity: 0;
+				transform: translateY(40px);
+				transition: all 0.8s ease-out;
+			}
+
+			.section-fade.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			.floating {
+				animation: float 6s ease-in-out infinite;
+			}
+
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-20px);
+				}
+			}
+
+			.pulse-glow {
+				animation: pulseGlow 2s ease-in-out infinite;
+			}
+
+			@keyframes pulseGlow {
+				0%,
+				100% {
+					box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+				}
+				50% {
+					box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+				}
+			}
+
+			.marquee {
+				animation: marquee 20s linear infinite;
+			}
+
+			@keyframes marquee {
+				0% {
+					transform: translateX(0);
+				}
+				100% {
+					transform: translateX(-50%);
+				}
+			}
+
+			.image-card {
+				position: relative;
+				overflow: hidden;
+				border-radius: 24px;
+			}
+
+			.image-card img {
+				width: 100%;
+				height: auto;
+				max-height: 100%;
+				object-fit: contain;
+				background: #0a0a0a;
+				transition: transform 0.35s ease, filter 0.35s ease;
+			}
+
+			.image-card:hover img {
+				transform: scale(1.03);
+				filter: brightness(1.05);
+			}
+
+			.image-card::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+			}
+
+			.nav-blur {
+				background: rgba(10, 10, 10, 0.8);
+				backdrop-filter: blur(20px);
+			}
+
+			.scroll-indicator {
+				animation: bounce 2s infinite;
+			}
+
+			@keyframes bounce {
+				0%,
+				20%,
+				50%,
+				80%,
+				100% {
+					transform: translateY(0) translateX(-50%);
+				}
+				40% {
+					transform: translateY(-20px) translateX(-50%);
+				}
+				60% {
+					transform: translateY(-10px) translateX(-50%);
+				}
+			}
+		</style>
+	</head>
+	<body class="text-light min-h-screen">
+		<!-- Parallax background -->
+		<div aria-hidden="true" class="fixed inset-0 -z-50 overflow-hidden">
+			<!-- Base gradient wash -->
+			<div
+				class="absolute inset-0"
+				style="
+					background: radial-gradient(1200px 760px at 50% 12%, rgba(22, 163, 74, 0.12), transparent 58%),
+						radial-gradient(1000px 700px at 18% 82%, rgba(239, 68, 68, 0.1), transparent 58%),
+						radial-gradient(860px 640px at 86% 70%, rgba(22, 163, 74, 0.09), transparent 58%),
+						linear-gradient(to bottom, rgba(8, 14, 22, 0.55), rgba(5, 7, 10, 1));
+				"
+			></div>
+
+			<!-- Parallax scene -->
+			<div class="absolute inset-0" style="transform-style: preserve-3d; perspective: 900px">
+				<!-- Far -->
+				<div class="parallax-layer absolute inset-0 wave-field" data-depth="0.04" data-mode="float"></div>
+				<div class="parallax-layer absolute inset-0 fog-bands" data-depth="0.06" data-mode="float"></div>
+
+				<!-- Mid -->
+				<div class="parallax-layer absolute inset-0 nebula nebula-a" data-depth="0.12" data-mode="drift"></div>
+				<div class="parallax-layer absolute inset-0 nebula nebula-b" data-depth="0.18" data-mode="drift"></div>
+				<div class="parallax-layer absolute inset-0 chroma" data-depth="0.14" data-mode="float"></div>
+
+				<!-- Details -->
+				<div class="parallax-layer absolute inset-0 court-lines" data-depth="0.18" data-mode="drift"></div>
+				<div class="parallax-layer absolute inset-0 shafts" data-depth="0.20" data-mode="float"></div>
+				<div class="parallax-layer absolute inset-0 dust" data-depth="0.30" data-mode="grain"></div>
+
+				<!-- Bokeh smear layers -->
+				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-a" data-depth="0.76" data-mode="smear"></div>
+				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-b" data-depth="0.86" data-mode="smear"></div>
+
+				<!-- Foreground shards -->
+				<div
+					class="parallax-layer absolute left-[12%] top-[18%] h-52 w-52 rotate-12 rounded-[34px] opacity-[.10]"
+					data-depth="0.46"
+					data-mode="tilt"
+					style="
+						background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 62%);
+						border: 1px solid rgba(255, 255, 255, 0.1);
+					"
+				></div>
+
+				<div
+					class="parallax-layer absolute right-[14%] top-[32%] h-64 w-64 -rotate-12 rounded-[42px] opacity-[.085]"
+					data-depth="0.54"
+					data-mode="tilt"
+					style="background: linear-gradient(135deg, rgba(22, 163, 74, 0.18), transparent 70%); border: 1px solid rgba(255, 255, 255, 0.09)"
+				></div>
+
+				<div
+					class="parallax-layer absolute right-[30%] top-[62%] h-40 w-40 rotate-6 rounded-[28px] opacity-[.065]"
+					data-depth="0.60"
+					data-mode="tilt"
+					style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), transparent 74%); border: 1px solid rgba(255, 255, 255, 0.08)"
+				></div>
+
+				<!-- Spotlight sweep -->
+				<div
+					class="parallax-layer absolute -inset-x-28 top-[-48%] h-[190%] rotate-6 opacity-[.14]"
+					data-depth="0.24"
+					data-mode="float"
+					style="background: radial-gradient(closest-side at 50% 45%, rgba(255, 255, 255, 0.1), transparent 62%)"
+				></div>
+			</div>
+
+			<!-- Premium overlays (static) -->
+			<div class="absolute inset-0 streaks"></div>
+			<div class="absolute inset-0 grid-overlay"></div>
+			<div class="absolute inset-0 subgrid"></div>
+			<div class="absolute inset-0 noise"></div>
+			<div class="absolute inset-0 vignette"></div>
+
+			<div class="absolute inset-x-0 bottom-0 h-[36vh] bg-gradient-to-t from-black/85 via-black/22 to-transparent"></div>
+		</div>
+
+		<header class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5" id="site-nav"></header>
+
+		<main>
+			<section class="parallax-hero">
+				<div class="parallax-bg"></div>
+				<img
+					class="parallax-image"
+					id="parallax-img"
+					src="images/U14-West-Raiders.jpg"
+					alt="Basketball players"
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+				<div class="parallax-overlay"></div>
+				<div class="parallax-bottom-fade"></div>
+
+				<div class="hero-content h-full flex items-center justify-center px-6">
+					<div class="max-w-5xl mx-auto text-center space-y-8">
+						<h1 class="mt-20 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight">
+							<span id="hero-title" class="block text-white">Building skills,</span>
+							<span id="hero-highlight" class="block gradient-text glow-text">confidence, and community</span>
+						</h1>
+
+						<p id="hero-sub" class="text-xl md:text-2xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+							We are committed to creating an inclusive, safe and enjoyable environment for junior basketball players and their families in
+							Newcastle, helping them reach their potential while learning teamwork, fair play and respect.
+						</p>
+
+						<div class="flex flex-wrap justify-center gap-4 pt-4">
+							<a
+								id="hero-primary"
+								href="join.html"
+								class="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-semibold text-lg"
+							>
+								Join the Club
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+								</svg>
+							</a>
+							<a
+								id="hero-secondary"
+								href="coaches.html"
+								class="btn-secondary hidden inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-medium text-lg"
+							>
+								Meet our coaches
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="absolute bottom-8 left-1/2 scroll-indicator">
+					<div class="flex flex-col items-center gap-2 text-white/50">
+						<span class="text-xs uppercase tracking-widest">Scroll</span>
+						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+						</svg>
+					</div>
+				</div>
+			</section>
+
+			<section class="programs-section lazy-section py-20 px-6 relative border-t border-white/5 bg-black/20">
+				<div aria-hidden="true" class="programs-backdrop"></div>
+				<div aria-hidden="true" class="section-top-fade"></div>
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade">
+						<div class="flex items-center gap-4 mb-4">
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+							<span id="home-programs-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Programs</span>
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+						</div>
+						<h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+							<span id="home-programs-title" class="gradient-text">Pathways for every player</span>
+						</h2>
+					</div>
+
+					<div id="programs-list" class="programs-showcase section-fade">
+						<a class="program-tile" href="join.html#u8s">
+							<img class="program-tile__image" src="images/mini-hoops.jpg" alt="U8s mini hoops players" loading="lazy" decoding="async" />
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">U8s</span>
+								<h3 class="program-tile__title">Mini Hoops (U8s)</h3>
+								<p class="program-tile__summary">
+									Ages 5-7. Saturday mornings with 3v3 games, on-court coaches, and skills stations each term.
+								</p>
+								<span class="program-tile__cta"
+									>Mini Hoops (U8s)
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+
+						<a class="program-tile" href="join.html#u10s">
+							<img class="program-tile__image" src="images/u10s.jpg" alt="U10s players" loading="lazy" decoding="async" />
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">U10s</span>
+								<h3 class="program-tile__title">U10s Competition</h3>
+								<p class="program-tile__summary">
+									Ages 8-9. Thursday afternoon 5v5 plus select Sunday skills sessions. Runs Term 4, Term 1, then winter.
+								</p>
+								<span class="program-tile__cta"
+									>U10s Competition
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+
+						<a class="program-tile" href="join.html#winter-junior">
+							<img
+								class="program-tile__image"
+								src="images/U14-West-Raiders.jpg"
+								alt="Winter junior competition players"
+								loading="lazy"
+								decoding="async"
+							/>
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">Winter</span>
+								<h3 class="program-tile__title">Winter Junior Competition</h3>
+								<p class="program-tile__summary">
+									U12-U18 winter season (Terms 2-3). West coordinates teams, coaches, training, and placements by ability.
+								</p>
+								<span class="program-tile__cta"
+									>Winter Junior Competition
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+
+						<a class="program-tile" href="join.html#summer-junior">
+							<img
+								class="program-tile__image"
+								src="images/U12-Knights.jpg"
+								alt="Summer junior competition players"
+								loading="lazy"
+								decoding="async"
+							/>
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">Summer</span>
+								<h3 class="program-tile__title">Summer Junior Competition</h3>
+								<p class="program-tile__summary">
+									U11-U17 summer competition run by Newcastle Basketball. Clubs do not form teams, ideal for extra games.
+								</p>
+								<span class="program-tile__cta"
+									>Summer Junior Competition
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+
+						<a class="program-tile" href="join.html#development-programs">
+							<img class="program-tile__image" src="images/prez.jpg" alt="Development programs" loading="lazy" decoding="async" />
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">Programs</span>
+								<h3 class="program-tile__title">Development & holiday Camps</h3>
+								<p class="program-tile__summary">
+									Mini Hoops (ages 3-5) to representative pathways. Holiday camps and skill programs run year round.
+								</p>
+								<span class="program-tile__cta"
+									>Development and Holiday Camps
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+
+						<a class="program-tile" href="join.html#referee-pathways">
+							<img class="program-tile__image" src="images/awards.jpg" alt="Referee pathways" loading="lazy" decoding="async" />
+							<div class="program-tile__body">
+								<span class="program-tile__kicker">Referees</span>
+								<h3 class="program-tile__title">Referee Pathways</h3>
+								<p class="program-tile__summary">
+									Juniors 12+ can train as referees. Grow your game knowledge, get involved, and earn money.
+								</p>
+								<span class="program-tile__cta"
+									>Referee Pathways
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</span>
+							</div>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="lazy-section py-12 px-6 relative overflow-hidden border-t border-white/5 bg-black/15">
+				<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+				<div class="absolute bottom-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade">
+						<div class="flex items-center gap-4 mb-4">
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+							<span id="home-gallery-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Gallery</span>
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+						</div>
+						<h2 class="text-4xl md:text-5xl font-bold text-center mb-8">
+							<span id="home-gallery-title" class="gradient-text">On Court &amp; In the Stands</span>
+						</h2>
+						<p id="home-gallery-subtitle" class="text-center text-white/60 max-w-2xl mx-auto mb-10">
+							Capturing the spirit, teamwork, and memorable moments.
+						</p>
+					</div>
+
+					<div id="home-featured-gallery" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 section-fade">
+						<div class="image-card card-hover lg:col-span-2 lg:row-span-2">
+							<img
+								src="images/prezq.jpg"
+								alt="Featured photo"
+								class="w-full h-full object-cover"
+								style="min-height: 400px"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div class="image-card card-hover">
+							<img src="images/prez.jpg" alt="Featured photo" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+						</div>
+						<div class="glass-dark card-hover rounded-3xl p-8 flex flex-col justify-between min-h-64">
+							<div>
+								<div class="flex items-center gap-2 text-primary mb-4">
+									<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+										<path
+											d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+										/>
+									</svg>
+								</div>
+								<p class="text-white/90 text-lg italic leading-relaxed">
+									"West feels like family. Coaches are supportive and my kid loves every session."
+								</p>
+							</div>
+							<p class="text-white/50 text-sm mt-4">- Local Parent</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="news" class="lazy-section py-12 px-6 border-t border-white/5">
+				<div class="max-w-5xl mx-auto">
+					<div class="space-y-8 section-fade">
+						<div>
+							<span id="home-news-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Latest</span>
+							<h2 class="text-4xl md:text-5xl font-bold mt-2">
+								<span id="home-news-title" class="gradient-text">Club News</span>
+							</h2>
+						</div>
+						<div id="news-grid" class="space-y-6">
+							<article class="news-card glass rounded-2xl overflow-hidden group">
+								<div class="md:flex md:items-stretch">
+									<div class="flex-1 p-6 space-y-3">
+										<div class="news-card__meta">
+											<span class="news-card__dot"></span>
+											<span>Feb 26</span>
+										</div>
+										<h3 class="text-lg font-bold text-white">Winter season registrations now open</h3>
+										<p class="text-sm text-white/60 leading-relaxed">
+											Secure your spot for U8-U18 competitions. Early bird closes March 15.
+										</p>
+										<a class="inline-flex items-center gap-2 text-sm text-primary font-medium group" href="join.html">
+											Read more
+											<svg
+												class="w-4 h-4 group-hover:translate-x-1 transition-transform"
+												fill="none"
+												stroke="currentColor"
+												viewBox="0 0 24 24"
+											>
+												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+											</svg>
+										</a>
+									</div>
+								</div>
+							</article>
+							<article class="news-card glass rounded-2xl overflow-hidden group">
+								<div class="md:flex md:items-stretch">
+									<div class="flex-1 p-6 space-y-3">
+										<div class="news-card__meta">
+											<span class="news-card__dot"></span>
+											<span>Jan 30</span>
+										</div>
+										<h3 class="text-lg font-bold text-white">Holiday skills camp announced</h3>
+										<p class="text-sm text-white/60 leading-relaxed">
+											Three-day camp with guest coaches focusing on shooting and decision making.
+										</p>
+										<a class="inline-flex items-center gap-2 text-sm text-primary font-medium group" href="about.html">
+											Read more
+											<svg
+												class="w-4 h-4 group-hover:translate-x-1 transition-transform"
+												fill="none"
+												stroke="currentColor"
+												viewBox="0 0 24 24"
+											>
+												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+											</svg>
+										</a>
+									</div>
+								</div>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="lazy-section py-12 px-6 relative border-t border-white/5 bg-black/20">
+				<div class="max-w-6xl mx-auto relative">
+					<div class="section-fade">
+						<div class="flex items-center gap-4 mb-4">
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+							<span id="home-sponsors-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Partners</span>
+							<div class="h-px flex-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+						</div>
+						<h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+							<span id="home-sponsors-title" class="gradient-text">Our Sponsors</span>
+						</h2>
+						<p id="home-sponsors-desc" class="text-center text-white/60 max-w-2xl mx-auto mb-12">
+							We're grateful for the partners who keep our programs running strong.
+						</p>
+					</div>
+
+					<div id="sponsor-logos" class="grid grid-cols-2 md:grid-cols-3 gap-6 section-fade">
+						<a
+							href="https://iathletic.com.au"
+							class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110"
+							aria-label="iAthletic"
+						>
+							<img
+								src="https://dummyimage.com/240x110/0f172a/22d3ee&text=iAthletic"
+								alt="iAthletic"
+								class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all"
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
+						<a
+							href="https://example.com"
+							class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110"
+							aria-label="West Group"
+						>
+							<img
+								src="https://dummyimage.com/240x110/0f172a/34d399&text=West+Group"
+								alt="West Group"
+								class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all"
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
+						<a
+							href="https://example.com"
+							class="flex items-center justify-center p-4 min-h-24 transition-transform hover:scale-110"
+							aria-label="Major Uniform Sponsors (TBC)"
+						>
+							<img
+								src="https://dummyimage.com/240x110/0f172a/f59e0b&text=Major+Sponsors+TBC"
+								alt="Major Uniform Sponsors (TBC)"
+								class="max-h-24 md:max-h-28 object-contain drop-shadow-xl brightness-110 hover:brightness-125 transition-all"
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
+					</div>
+
+					<div class="text-center mt-8">
+						<a id="home-sponsors-cta" href="sponsors.html" class="inline-flex items-center gap-2 text-primary font-medium group">
+							Become a sponsor
+							<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="lazy-section py-12 px-6 border-t border-white/5 bg-black/15">
+				<div class="max-w-4xl mx-auto section-fade">
+					<div class="glass glow rounded-3xl p-8 md:p-12 relative overflow-hidden">
+						<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+						<div class="absolute bottom-0 left-0 w-48 h-48 bg-accent/20 rounded-full blur-3xl"></div>
+
+						<div class="relative text-center space-y-6">
+							<span id="home-cta-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Ready to play?</span>
+							<h2 class="text-4xl md:text-5xl font-bold">
+								<span id="home-cta-title">Join West Basketball</span> <span id="home-cta-highlight" class="gradient-text">Today</span>
+							</h2>
+							<p id="home-cta-body" class="text-white/70 text-lg max-w-xl mx-auto">
+								Pick your age group, grab a uniform, and we'll see you on court. Coaches and volunteers always welcome.
+							</p>
+
+							<div class="flex flex-wrap justify-center gap-4 pt-4">
+								<a
+									id="home-cta-primary"
+									href="join.html"
+									class="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-semibold text-lg"
+								>
+									JOIN A TEAM
+									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+									</svg>
+								</a>
+								<a
+									id="home-cta-secondary"
+									href="coaches.html"
+									class="btn-secondary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-medium text-lg"
+								>
+									COACH WITH US
+								</a>
+								<a
+									id="home-cta-tertiary"
+									href="about.html#contact"
+									data-contact-trigger="true"
+									class="btn-secondary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-medium text-lg contact-modal-trigger"
+								>
+									CONTACT US
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="border-t border-white/10 bg-darker" id="site-footer"></footer>
+
+		<script src="data.js"></script>
+		<script src="common.js"></script>
+		<script>
+			let heroParallaxInitialized = false;
+			let heroParallaxRaf = 0;
+
+			function applyHeroBackground() {
+				const heroBackground = window.siteContent?.images?.heroBackground;
+				const heroImage = document.getElementById('parallax-img');
+				if (heroImage && heroBackground) {
+					if (heroImage.tagName === 'IMG') {
+						heroImage.src = heroBackground;
+					} else {
+						heroImage.style.backgroundImage = `url(${JSON.stringify(heroBackground)})`;
+					}
+				}
+			}
+
+			function initHeroParallax() {
+				if (heroParallaxInitialized) return;
+				const heroImage = document.getElementById('parallax-img');
+				if (!heroImage) return;
+				const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+				if (prefersReduced || isCoarse) return;
+
+				heroParallaxInitialized = true;
+
+				const updateParallax = () => {
+					heroParallaxRaf = 0;
+					const scrolled = window.pageYOffset || window.scrollY || 0;
+					heroImage.style.transform = `translateY(${scrolled * 0.5}px)`;
+				};
+
+				const onScroll = () => {
+					if (heroParallaxRaf) return;
+					heroParallaxRaf = requestAnimationFrame(updateParallax);
+				};
+
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll, { passive: true });
+				updateParallax();
+			}
+
+			function renderHomePage() {
+				if (!hasOverrides()) return;
+				const data = window.siteContent || {};
+				const home = data.pages?.home || {};
+				const joinPage = data.pages?.join || {};
+				const setText = (id, value) => {
+					const el = document.getElementById(id);
+					if (el) el.textContent = value ?? '';
+				};
+				const setFormatted = (id, value) => {
+					const el = document.getElementById(id);
+					if (el) el.innerHTML = formatMultiline(value ?? '');
+				};
+				const toPlainText = (value) => {
+					return (value ?? '')
+						.toString()
+						.replace(/<br\s*\/?>/gi, ' ')
+						.replace(/<[^>]*>/g, ' ')
+						.replace(/\s+/g, ' ')
+						.trim();
+				};
+				const summarizeText = (value, limit = 170) => {
+					const plain = toPlainText(value);
+					if (!plain) return '';
+					if (plain.length <= limit) return plain;
+					const cut = plain.slice(0, limit);
+					const lastSpace = cut.lastIndexOf(' ');
+					return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + '...';
+				};
+				const programImages = [
+					'images/mini-hoops.jpg',
+					'images/u10s.jpg',
+					'images/U14-West-Raiders.jpg',
+					'images/U12-Knights.jpg',
+					'images/prez.jpg',
+					'images/awards.jpg',
+					'images/prezq.jpg',
+				];
+				const arrowSm =
+					'<svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>';
+				const arrowLg =
+					'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>';
+
+				setText('home-programs-tag', home.programsTag);
+				setText('home-programs-title', home.programsTitle);
+				setText('home-gallery-tag', home.galleryTag);
+				setText('home-gallery-title', home.galleryTitle);
+				setFormatted('home-gallery-subtitle', home.gallerySubtitle);
+				setText('home-news-tag', home.newsTag);
+				setText('home-news-title', home.newsTitle);
+				setText('home-links-tag', home.linksTag);
+				setText('home-links-title', home.linksTitle);
+				setText('home-links-card-title', home.linksCardTitle);
+				setFormatted('home-links-card-text', home.linksCardText);
+				const linksCard = document.getElementById('home-links-card');
+				if (linksCard) {
+					const hasCardContent = (home.linksCardTitle || '').trim() || (home.linksCardText || '').trim();
+					linksCard.classList.toggle('hidden', !hasCardContent);
+				}
+				setText('home-sponsors-tag', home.sponsorsTag);
+				setText('home-sponsors-title', home.sponsorsTitle);
+				setFormatted('home-sponsors-desc', home.sponsorsDescription);
+				setText('home-cta-tag', home.ctaTag);
+				setText('home-cta-title', home.ctaTitle);
+				setText('home-cta-highlight', home.ctaHighlight);
+				setFormatted('home-cta-body', home.ctaDescription);
+
+				const programsContainer = document.getElementById('programs-list');
+				if (programsContainer) {
+					const programsSection = programsContainer.closest('.programs-section') || programsContainer.closest('section');
+					const streams = joinPage.streams || [];
+					const hasHomePrograms = Array.isArray(home.programs);
+					const homePrograms = hasHomePrograms
+						? home.programs.filter(
+								(program) =>
+									program && (program.title || program.description || program.ctaHref || program.ctaLabel || program.image || program.badge)
+						  )
+						: [];
+					const baseSignUpHref = (joinPage.signUpHref || 'join.html').toString().trim() || 'join.html';
+					const baseJoinHref = baseSignUpHref.split('#')[0] || 'join.html';
+					const combined = hasHomePrograms
+						? homePrograms.map((program) => ({ type: 'home', program }))
+						: streams.map((stream) => ({ type: 'stream', stream }));
+
+					if (programsSection) {
+						programsSection.classList.toggle('hidden', !combined.length);
+					}
+					if (!combined.length) {
+						programsContainer.innerHTML = '';
+					} else {
+						programsContainer.innerHTML = combined
+							.map((item, index) => {
+								if (item.type === 'home') {
+									const program = item.program || {};
+									const badge = program.badge || program.title || 'Program';
+									const cardTitle = program.title || badge || 'Program';
+									const summary = summarizeText(program.description || '', 170);
+									const ctaLabel = program.ctaLabel || 'Learn more';
+									const ctaHref = program.ctaHref || baseSignUpHref;
+									const image = (
+										program.image ||
+										program.imageSrc ||
+										program.photo ||
+										programImages[index % programImages.length]
+									).toString();
+									const imageAlt = (program.imageAlt || badge || cardTitle || 'Program').toString();
+
+									return `
+                  <a class="program-tile" href="${escapeHtml(ctaHref)}">
+                    <img class="program-tile__image" src="${escapeHtml(image)}" alt="${escapeHtml(
+										imageAlt
+									)}" loading="lazy" decoding="async" />
+                    <div class="program-tile__body">
+                      <span class="program-tile__kicker">${escapeHtml(badge)}</span>
+                      <h3 class="program-tile__title">
+                        ${escapeHtml(cardTitle)}
+                      </h3>
+                      ${
+												summary
+													? `
+                        <p class="program-tile__summary">
+                          ${escapeHtml(summary)}
+                        </p>
+                      `
+													: ''
+											}
+                      <span class="program-tile__cta">${escapeHtml(ctaLabel)} ${arrowSm}</span>
+                    </div>
+                  </a>
+                `;
+								}
+
+								const stream = item.stream || {};
+								const steps = (
+									stream.steps && stream.steps.length ? stream.steps : (stream.links || []).map((link) => link.label || link.href || '')
+								).filter((s) => (s ?? '').toString().trim());
+								const summarySource = stream.description || steps.join('. ');
+								const summary = summarizeText(summarySource, 170);
+								const badge = stream.badge || stream.title || 'Program';
+								const cardTitle = stream.title || badge || 'Program';
+								const streamId = (stream.id || '').toString().trim();
+								const ctaLabel = cardTitle;
+								const ctaHref = streamId ? `${baseJoinHref}#${streamId}` : baseSignUpHref;
+								const image = (stream.image || stream.imageSrc || stream.photo || programImages[index % programImages.length]).toString();
+								const imageAlt = (stream.imageAlt || badge || cardTitle || 'Program').toString();
+
+								return `
+                <a class="program-tile" href="${escapeHtml(ctaHref)}">
+                  <img class="program-tile__image" src="${escapeHtml(image)}" alt="${escapeHtml(
+									imageAlt
+								)}" loading="lazy" decoding="async" />
+                  <div class="program-tile__body">
+                    <span class="program-tile__kicker">${escapeHtml(badge)}</span>
+                    <h3 class="program-tile__title">
+                      ${escapeHtml(cardTitle)}
+                    </h3>
+                    ${
+											summary
+												? `
+                      <p class="program-tile__summary">
+                        ${escapeHtml(summary)}
+                      </p>
+                    `
+												: ''
+										}
+                    <span class="program-tile__cta">${escapeHtml(ctaLabel)} ${arrowSm}</span>
+                  </div>
+                </a>
+              `;
+							})
+							.join('\n');
+					}
+				}
+
+				const featuredContainer = document.getElementById('home-featured-gallery');
+				if (featuredContainer) {
+					const photos = home.featuredPhotos || [];
+					const cards = photos.map((photo, idx) => {
+						const spanClasses = idx === 0 ? 'lg:col-span-2 lg:row-span-2' : '';
+						const minHeight = idx === 0 ? 'style="min-height: 400px;"' : '';
+						const hasCaption = (photo.title || photo.subtitle || '').toString().trim();
+						const captionBlock = hasCaption
+							? `
+              <div class="absolute bottom-0 left-0 right-0 p-${idx === 0 ? '6' : '4'} z-10">
+                ${photo.title ? `<p class="text-white font-medium text-${idx === 0 ? 'lg' : 'base'}">${escapeHtml(photo.title)}</p>` : ''}
+                ${photo.subtitle ? `<p class="text-white/60 text-sm mt-1">${escapeHtml(photo.subtitle)}</p>` : ''}
+              </div>
+            `
+							: '';
+						return `
+            <div class="image-card card-hover ${spanClasses}">
+              <img src="${photo.src}" alt="${
+							photo.title || 'Featured photo'
+						}" class="w-full h-full object-cover" ${minHeight} loading="lazy" decoding="async" />
+              ${captionBlock}
+            </div>
+          `;
+					});
+					if (home.quote?.text) {
+						cards.push(`
+            <div class="glass-dark card-hover rounded-3xl p-8 flex flex-col justify-between min-h-64">
+              <div>
+                <div class="flex items-center gap-2 text-primary mb-4">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                </div>
+                <p class="text-white/90 text-lg italic leading-relaxed">${formatMultiline(home.quote.text || '')}</p>
+              </div>
+              <p class="text-white/50 text-sm mt-4">${home.quote.attribution || ''}</p>
+            </div>
+          `);
+					}
+					featuredContainer.innerHTML = cards.join('\n');
+				}
+
+				const sponsorCta = document.getElementById('home-sponsors-cta');
+				if (sponsorCta) {
+					sponsorCta.innerHTML = `${home.sponsorsCtaLabel || 'Become a sponsor'} ${arrowSm}`;
+					sponsorCta.href = home.sponsorsCtaHref || 'sponsors.html';
+				}
+
+				const primaryCta = document.getElementById('home-cta-primary');
+				if (primaryCta) {
+					primaryCta.href = home.ctaPrimary?.href || 'join.html';
+					primaryCta.innerHTML = `${home.ctaPrimary?.label || 'Register Now'} ${arrowLg}`;
+				}
+				const secondaryCta = document.getElementById('home-cta-secondary');
+				if (secondaryCta) {
+					secondaryCta.href = home.ctaSecondary?.href || 'coaches.html';
+					secondaryCta.textContent = home.ctaSecondary?.label || 'Volunteer With Us';
+				}
+				const tertiaryCta = document.getElementById('home-cta-tertiary');
+				if (tertiaryCta) {
+					tertiaryCta.href = home.ctaTertiary?.href || 'about.html#contact';
+					tertiaryCta.textContent = home.ctaTertiary?.label || 'Contact Us';
+					tertiaryCta.setAttribute('data-contact-trigger', 'true');
+					tertiaryCta.classList.add('contact-modal-trigger');
+				}
+			}
+
+			function scheduleNonCritical(work) {
+				if ('requestIdleCallback' in window) {
+					window.requestIdleCallback(work, { timeout: 800 });
+				} else {
+					window.setTimeout(work, 150);
+				}
+			}
+
+			document.addEventListener('DOMContentLoaded', () => {
+				renderNav('home');
+				renderFooter();
+				renderHero();
+				renderHomePage();
+				applyHeroBackground();
+				initHeroParallax();
+				renderNews('news-grid');
+				renderSponsors('sponsor-logos');
+				scheduleNonCritical(initContactModal);
+				const fadeSections = document.querySelectorAll('.section-fade');
+				if ('IntersectionObserver' in window) {
+					const observerOptions = {
+						threshold: 0.1,
+						rootMargin: '0px 0px -50px 0px',
+					};
+
+					const observer = new IntersectionObserver((entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('visible');
+							} else {
+								entry.target.classList.remove('visible');
+							}
+						});
+					}, observerOptions);
+
+					fadeSections.forEach((el) => observer.observe(el));
+				} else {
+					fadeSections.forEach((el) => el.classList.add('visible'));
+				}
+			});
+
+			window.addEventListener('sitecontent:updated', () => {
+				renderNav('home');
+				renderFooter();
+				renderHero();
+				renderHomePage();
+				renderNews('news-grid');
+				renderSponsors('sponsor-logos');
+				initContactModal();
+				applyHeroBackground();
+				initHeroParallax();
+			});
 		</script>
 	</body>
 </html>

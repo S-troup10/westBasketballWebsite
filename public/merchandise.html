@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merchandise | West Basketball Newcastle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            primary: '#10b981',
+            accent: '#06d6a0',
+            dark: '#0a0a0a',
+            darker: '#050505',
+            light: '#f8fafc'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="parallax-bg.css" />
+  <style>
+    body { background: #0a0a0a; color: #f8fafc; overflow-x: hidden; }
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+    .gradient-text { background: linear-gradient(135deg, #10b981 0%, #06d6a0 50%, #34d399 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glow { box-shadow: 0 0 40px rgba(16,185,129, 0.3); }
+    .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); transition: all 0.3s ease; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(16,185,129, 0.4); }
+    .nav-blur { background: rgba(10,10,10,0.8); backdrop-filter: blur(20px); }
+    .section-fade { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .section-fade.visible { opacity: 1; transform: translateY(0); }
+    .float-slow { animation: float 14s ease-in-out infinite; }
+    .float-slower { animation: float 18s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+  </style>
+</head>
+<body class="text-light min-h-screen">
+  <!-- Parallax background -->
+  <div aria-hidden="true" class="fixed inset-0 -z-50 overflow-hidden">
+    <!-- Base gradient wash -->
+    <div class="absolute inset-0"
+      style="background:
+        radial-gradient(1200px 760px at 50% 12%, rgba(22,163,74,.12), transparent 58%),
+        radial-gradient(1000px 700px at 18% 82%, rgba(239,68,68,.10), transparent 58%),
+        radial-gradient(860px 640px at 86% 70%, rgba(22,163,74,.09), transparent 58%),
+        linear-gradient(to bottom, rgba(8,14,22,.55), rgba(5,7,10,1));">
+    </div>
+
+    <!-- Parallax scene -->
+    <div class="absolute inset-0" style="transform-style:preserve-3d; perspective: 900px;">
+      <!-- Far -->
+      <div class="parallax-layer absolute inset-0 wave-field" data-depth="0.04" data-mode="float"></div>
+      <div class="parallax-layer absolute inset-0 fog-bands" data-depth="0.06" data-mode="float"></div>
+
+      <!-- Mid -->
+      <div class="parallax-layer absolute inset-0 nebula nebula-a" data-depth="0.12" data-mode="drift"></div>
+      <div class="parallax-layer absolute inset-0 nebula nebula-b" data-depth="0.18" data-mode="drift"></div>
+      <div class="parallax-layer absolute inset-0 chroma" data-depth="0.14" data-mode="float"></div>
+
+      <!-- Details -->
+      <div class="parallax-layer absolute inset-0 court-lines" data-depth="0.09" data-mode="locked"></div>
+      <div class="parallax-layer absolute inset-0 shafts" data-depth="0.20" data-mode="float"></div>
+      <div class="parallax-layer absolute inset-0 dust" data-depth="0.30" data-mode="grain"></div>
+
+      <!-- Bokeh smear layers -->
+      <div class="parallax-layer absolute inset-0 bokeh-smear bokeh-a" data-depth="0.76" data-mode="smear"></div>
+      <div class="parallax-layer absolute inset-0 bokeh-smear bokeh-b" data-depth="0.86" data-mode="smear"></div>
+
+      <!-- Foreground shards -->
+      <div class="parallax-layer absolute left-[12%] top-[18%] h-52 w-52 rotate-12 rounded-[34px] opacity-[.10]"
+           data-depth="0.46" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(255,255,255,.16), transparent 62%);
+                  border: 1px solid rgba(255,255,255,.10);">
+      </div>
+
+      <div class="parallax-layer absolute right-[14%] top-[32%] h-64 w-64 -rotate-12 rounded-[42px] opacity-[.085]"
+           data-depth="0.54" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(22,163,74,.18), transparent 70%);
+                  border: 1px solid rgba(255,255,255,.09);">
+      </div>
+
+      <div class="parallax-layer absolute right-[30%] top-[62%] h-40 w-40 rotate-6 rounded-[28px] opacity-[.065]"
+           data-depth="0.60" data-mode="tilt"
+           style="background: linear-gradient(135deg, rgba(239,68,68,.14), transparent 74%);
+                  border: 1px solid rgba(255,255,255,.08);">
+      </div>
+
+      <!-- Spotlight sweep -->
+      <div class="parallax-layer absolute -inset-x-28 top-[-48%] h-[190%] rotate-6 opacity-[.14]"
+           data-depth="0.24" data-mode="float"
+           style="background: radial-gradient(closest-side at 50% 45%, rgba(255,255,255,.10), transparent 62%);">
+      </div>
+    </div>
+
+    <!-- Premium overlays (static) -->
+    <div class="absolute inset-0 streaks"></div>
+    <div class="absolute inset-0 grid-overlay"></div>
+    <div class="absolute inset-0 subgrid"></div>
+    <div class="absolute inset-0 noise"></div>
+    <div class="absolute inset-0 vignette"></div>
+
+    <div class="absolute inset-x-0 bottom-0 h-[36vh] bg-gradient-to-t from-black/85 via-black/22 to-transparent"></div>
+  </div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5" id="site-nav"></header>
+
+  <main class="pt-24">
+    <section class="py-16 px-6 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+      <div class="max-w-5xl mx-auto relative">
+        <div class="section-fade">
+          <span id="merch-hero-tag" class="text-primary uppercase tracking-[0.3em] text-sm font-medium">Merchandise</span>
+          <h1 class="text-5xl md:text-6xl font-bold mt-4 mb-6">
+            <span id="merch-hero-title">Uniforms &amp;</span> <span id="merch-hero-highlight" class="gradient-text">Gear</span>
+          </h1>
+          <div class="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+            <article class="glass rounded-3xl p-6 md:p-8 space-y-6">
+              <span id="merch-supplier-tag" class="text-primary uppercase tracking-[0.3em] text-xs font-medium">Supplier</span>
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                  <img id="merch-supplier-logo" src="images/merchandise.jpg" alt="iAthletic logo" class="w-full h-full object-contain" loading="lazy" decoding="async" />
+                  <span id="merch-supplier-mark" class="hidden text-sm font-semibold text-white/70">iAthletic</span>
+                </div>
+                <div>
+                  <h3 id="merch-supplier-name" class="text-2xl font-bold text-white">iAthletic</h3>
+                  <p id="merch-supplier-note" class="text-sm text-white/60">Official merchandise supplier</p>
+                </div>
+              </div>
+              <p id="merch-intro" class="text-lg text-white/70 leading-relaxed">
+                We are proud to be partnering with iAthletic to provide high-quality merchandise to our players.
+              </p>
+
+              <div class="relative mt-8 pt-6 border-t border-white/10">
+                <div class="absolute -top-10 right-0 w-28 h-28 bg-primary/20 rounded-full blur-2xl"></div>
+                <div class="absolute bottom-0 left-10 w-24 h-24 bg-accent/10 rounded-full blur-2xl"></div>
+                <div class="relative space-y-6">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center">
+                      <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <div>
+                      <span id="merch-store-tag" class="text-primary uppercase tracking-[0.3em] text-xs font-medium">Official Store</span>
+                      <h2 class="text-3xl font-bold mt-2"><span id="merch-store-title">Shop</span> <span id="merch-store-highlight" class="gradient-text">Now</span></h2>
+                    </div>
+                  </div>
+                  <p id="merch-store-description" class="text-white/70 max-w-md">Order West Basketball merchandise online through iAthletic.</p>
+
+                  <div id="merch-pillars" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="text-center">
+                      <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mx-auto mb-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                      </div>
+                      <p class="text-sm text-white/60">Quality</p>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mx-auto mb-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                      </div>
+                      <p class="text-sm text-white/60">Fast Delivery</p>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mx-auto mb-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                      </div>
+                      <p class="text-sm text-white/60">Club Pride</p>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <a id="merch-store-link" href="https://iathletic.com.au/collections/west-basketball" class="btn-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-white font-semibold text-lg">
+                      ORDER HERE
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <div class="grid gap-6">
+              <article class="glass rounded-3xl p-6 md:p-8">
+                <span id="merch-essentials-tag" class="text-primary uppercase tracking-[0.3em] text-xs font-medium">Essentials</span>
+                <h3 id="merch-essentials-title" class="text-2xl font-bold text-white mt-4 mb-4">Uniform requirements</h3>
+                <ul id="merch-essentials-list" class="space-y-3 text-white/70 list-disc list-inside">
+                  <li>Green and red playing shorts are compulsory.</li>
+                  <li>Shorts from previous years are fine to continue wearing.</li>
+                  <li>All other merchandise is optional.</li>
+                </ul>
+              </article>
+              <article class="glass rounded-3xl p-6 md:p-8 border border-primary/30 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-primary/15 rounded-full blur-2xl"></div>
+                <span id="merch-important-tag" class="text-primary uppercase tracking-[0.3em] text-xs font-medium">Important</span>
+                <h3 id="merch-important-title" class="text-2xl font-bold text-white mt-4 mb-3">Shipping &amp; custom shorts</h3>
+                <p id="merch-important-text" class="text-white/70 leading-relaxed">
+                  Items will be shipped within a couple of days and usually arrive within a week. West playing shorts are custom made for our club, so we keep a small stock for direct sale and will open an ordering period before the 2026 season. Please reach out if you need shorts and we will advise the best option.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10 bg-darker mt-16" id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNav('merch');
+      renderFooter();
+      renderMerchContent();
+      
+      const fadeSections = document.querySelectorAll('.section-fade');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.1 });
+
+        fadeSections.forEach(el => observer.observe(el));
+      } else {
+        fadeSections.forEach(el => el.classList.add('visible'));
+      }
+    });
+
+    window.addEventListener('sitecontent:updated', () => {
+      renderNav('merch');
+      renderFooter();
+      renderMerchContent();
+    });
+  </script>
+</body>
+</html>

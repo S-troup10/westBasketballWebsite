@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div>
+        <button onclick="run()">run contact</button>
+    </div>
+    <div style="margin-top: 12px;">
+        <input id="pw" type="password" value="west123" />
+        <button onclick="testPassword()">test password</button>
+    </div>
+    <div id="auth-result" style="margin-top: 8px;"></div>
+    <script>
+
+     function run() {
+fetch("http://localhost:8787/contact", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Simon", email: "simontroup27@gmail.com", message: "Hello!" })
+})
+
+
+     }
+
+     async function testPassword() {
+       const pw = document.getElementById("pw").value;
+       const result = document.getElementById("auth-result");
+       result.textContent = "Testing...";
+
+       try {
+         const res = await fetch("http://localhost:8787/auth", {
+           method: "POST",
+           headers: { "Content-Type": "application/json" },
+           body: JSON.stringify({ password: pw })
+         });
+
+         const text = await res.text();
+         result.textContent = `Status ${res.status}: ${text}`;
+       } catch (err) {
+         result.textContent = `Error: ${err.message || err}`;
+       }
+     }
+    </script>
+</body>
+</html>

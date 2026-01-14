@@ -1,68 +1,192 @@
-import { DurableObject } from "cloudflare:workers";
+//re_3i9DktHX_4o8H79k5ao1HiZjFri5tkAsa
+
+import { DurableObject } from 'cloudflare:workers';
 
 /**
- * Welcome to Cloudflare Workers! This is your first Durable Objects application.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your Durable Object in action
- * - Run `npm run deploy` to publish your application
- *
- * Learn more at https://developers.cloudflare.com/durable-objects
+ * Durable Object (optional for your current needs)
+ * Keeping it here so your template still works.
  */
-
-/**
- * Env provides a mechanism to reference bindings declared in wrangler.jsonc within JavaScript
- *
- * @typedef {Object} Env
- * @property {DurableObjectNamespace} MY_DURABLE_OBJECT - The Durable Object namespace binding
- */
-
-/** A Durable Object's behavior is defined in an exported Javascript class */
 export class MyDurableObject extends DurableObject {
-	/**
-	 * The constructor is invoked once upon creation of the Durable Object, i.e. the first call to
-	 * 	`DurableObjectStub::get` for a given identifier (no-op constructors can be omitted)
-	 *
-	 * @param {DurableObjectState} ctx - The interface for interacting with Durable Object state
-	 * @param {Env} env - The interface to reference bindings declared in wrangler.jsonc
-	 */
-	constructor(ctx, env) {
-		super(ctx, env);
-	}
-
-	/**
-	 * The Durable Object exposes an RPC method sayHello which will be invoked when a Durable
-	 *  Object instance receives a request from a Worker via the same method invocation on the stub
-	 *
-	 * @param {string} name - The name provided to a Durable Object instance from a Worker
-	 * @returns {Promise<string>} The greeting to be sent back to the Worker
-	 */
 	async sayHello(name) {
 		return `Hello, ${name}!`;
 	}
 }
 
 export default {
-	/**
-	 * This is the standard fetch handler for a Cloudflare Worker
-	 *
-	 * @param {Request} request - The request submitted to the Worker from the client
-	 * @param {Env} env - The interface to reference bindings declared in wrangler.jsonc
-	 * @param {ExecutionContext} ctx - The execution context of the Worker
-	 * @returns {Promise<Response>} The response to be sent back to the client
-	 */
 	async fetch(request, env, ctx) {
-		// Create a stub to open a communication channel with the Durable Object
-		// instance named "foo".
-		//
-		// Requests from all Workers to the Durable Object instance named "foo"
-		// will go to a single remote Durable Object instance.
-		const stub = env.MY_DURABLE_OBJECT.getByName("foo");
+		const url = new URL(request.url);
 
-		// Call the `sayHello()` RPC method on the stub to invoke the method on
-		// the remote Durable Object instance.
-		const greeting = await stub.sayHello("world");
+		// ---- CORS ----
+		const corsHeaders = {
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS',
+			'Access-Control-Allow-Headers': 'Content-Type, X-Password',
+		};
 
-		return new Response(greeting);
-	}
+		// Preflight
+		if (request.method === 'OPTIONS') {
+			return new Response(null, { headers: corsHeaders });
+		}
+
+		const CONTENT_KEY = 'site-content';
+
+		// =================================================
+		// GET /content → serve site JSON (public)
+		// =================================================
+		if (request.method === 'GET' && url.pathname === '/content') {
+			const raw = await env.CONTENT_KV.get(CONTENT_KEY);
+
+			const content = raw ? JSON.parse(raw) : { sections: [] }; // fallback default
+
+			return new Response(JSON.stringify(content), {
+				headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+			});
+		}
+
+		// =================================================
+		// PUT /content → update site JSON (password protected)
+		// =================================================
+		if (request.method === 'PUT' && url.pathname === '/content') {
+			const pw = request.headers.get('X-Password') || '';
+			if (!pw || pw !== env.ADMIN_PASSWORD) {
+				return new Response('Unauthorized', { status: 401, headers: corsHeaders });
+			}
+
+			const text = await request.text();
+
+			// validate JSON
+			try {
+				JSON.parse(text);
+			} catch {
+				return new Response('Invalid JSON', { status: 400, headers: corsHeaders });
+			}
+
+			await env.CONTENT_KV.put(CONTENT_KEY, text);
+
+			return new Response('OK', { headers: corsHeaders });
+		}
+
+		// =================================================
+		// POST /auth → validate password
+		// =================================================
+		if (request.method === 'POST' && url.pathname === '/auth') {
+			let data;
+			try {
+				data = await request.json();
+			} catch {
+				return new Response('Invalid JSON', { status: 400, headers: corsHeaders });
+			}
+
+			if (data.password !== env.ADMIN_PASSWORD) {
+				return new Response('Unauthorized', { status: 401, headers: corsHeaders });
+			}
+			return new Response('OK', { status: 200, headers: corsHeaders });
+		}
+
+		// =================================================
+		// GET /content → serve site JSON
+		// =================================================
+		if (request.method === 'GET' && url.pathname === '/content') {
+			const raw = await env.CONTENT_KV.get('site-content');
+
+			const content = raw
+				? JSON.parse(raw)
+				: {
+						hero: {
+							title: 'My Website',
+							subtitle: 'Edit this later',
+						},
+						about: {
+							text: 'Initial site content goes here.',
+						},
+				  };
+
+			return new Response(JSON.stringify(content), {
+				headers: {
+					...corsHeaders,
+					'Content-Type': 'application/json',
+				},
+			});
+		}
+
+		// =================================================
+		// POST /contact  → send email
+		// =================================================
+		if (request.method === 'POST' && url.pathname === '/contact') {
+			let data;
+
+			try {
+				data = await request.json();
+			} catch {
+				return new Response('Invalid JSON', { status: 400, headers: corsHeaders });
+			}
+
+			const name = String(data?.name ?? '').trim();
+			const email = String(data?.email ?? '').trim();
+			const message = String(data?.message ?? '').trim();
+
+			if (!name || !email || !message) {
+				return new Response('Missing fields', { status: 400, headers: corsHeaders });
+			}
+
+			if (message.length > 4000) {
+				return new Response('Message too long', { status: 400, headers: corsHeaders });
+			}
+
+			// Anti header-injection
+			if (email.includes('\n') || email.includes('\r')) {
+				return new Response('Invalid email', { status: 400, headers: corsHeaders });
+			}
+
+			await sendEmail(env, {
+				to: 'westbasketballclubnewcastle@gmail.com',
+				subject: 'New contact form submission',
+				content: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+			});
+
+			return new Response('OK', { headers: corsHeaders });
+		}
+
+		return new Response('Not found', { status: 404, headers: corsHeaders });
+	},
 };
+
+async function sendEmail(env, { to, subject, content }) {
+	if (!env.RESEND_API_KEY) {
+		throw new Error('Missing RESEND_API_KEY secret');
+	}
+
+	// NOTE:
+	// - "onboarding@resend.dev" works for initial testing in many cases.
+	// - For best deliverability, add/verify your own domain in Resend and change this.
+	const from = 'West Basketball Website <onboarding@resend.dev>';
+
+	const res = await fetch('https://api.resend.com/emails', {
+		method: 'POST',
+		headers: {
+			Authorization: `Bearer ${env.RESEND_API_KEY}`,
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({
+			from,
+			to: [to],
+			subject,
+			text: content,
+			// Optional: set reply-to so you can reply directly to the sender
+			// reply_to: email,
+		}),
+	});
+
+	if (!res.ok) {
+		const text = await res.text().catch(() => '');
+		throw new Error(`Email failed (${res.status}): ${text}`);
+	}
+}
+
+function checkPassword(request, env) {
+	const password = request.headers.get('X-Password');
+	if (!password || password !== env.ADMIN_PASSWORD) {
+		return new Response('Unauthorized', { status: 401 });
+	}
+	return null; // OK
+}
