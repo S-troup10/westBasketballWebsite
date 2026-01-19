@@ -652,7 +652,8 @@ const CONTENT_URL = "https://site-content-worker.simontroup27.workers.dev/conten
 if (typeof window !== "undefined") {
   window.CONTENT_URL = CONTENT_URL;
 }
-const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
+const CACHE_TTL_MS = 15 * 1000; // 15 seconds
+const DISABLE_LOCAL_STORAGE = true;
 
 function deepMerge(base, override) {
   if (!override) return JSON.parse(JSON.stringify(base));
@@ -707,6 +708,13 @@ function migrateAwards(data) {
 }
 
 function loadSiteData() {
+  if (DISABLE_LOCAL_STORAGE) {
+    const current =
+      typeof window !== "undefined" && window.siteContent
+        ? window.siteContent
+        : defaultSiteData;
+    return migrateAwards(JSON.parse(JSON.stringify(current)));
+  }
   try {
     const cached = localStorage.getItem("clubSiteData");
     if (cached) {
@@ -774,6 +782,10 @@ function stripDataUrls(data) {
 
 function saveSiteData(data) {
   if (data && typeof data === "object") data.__hasOverrides = true;
+  if (DISABLE_LOCAL_STORAGE) {
+    window.siteContent = data;
+    return { ok: true, truncated: false, storage: "memory" };
+  }
   const writeToStorage = (storage, payload) => {
     storage.setItem("clubSiteData", JSON.stringify(payload));
     storage.setItem("clubSiteDataFetchedAt", Date.now().toString());
@@ -837,18 +849,20 @@ async function fetchRemoteSiteData() {
         return null;
       }
     };
-    const lastFetchedRaw =
-      getStoredValue(localStorage, "clubSiteDataFetchedAt") ??
-      getStoredValue(sessionStorage, "clubSiteDataFetchedAt") ??
-      "0";
-    const lastFetched = parseInt(lastFetchedRaw || "0", 10);
-    const age = Date.now() - lastFetched;
-    const hasCachedData = Boolean(
-      getStoredValue(localStorage, "clubSiteData") ||
-      getStoredValue(sessionStorage, "clubSiteData")
-    );
-    if (hasCachedData && age < CACHE_TTL_MS) {
-      return; // Use cached data within TTL
+    if (!DISABLE_LOCAL_STORAGE) {
+      const lastFetchedRaw =
+        getStoredValue(localStorage, "clubSiteDataFetchedAt") ??
+        getStoredValue(sessionStorage, "clubSiteDataFetchedAt") ??
+        "0";
+      const lastFetched = parseInt(lastFetchedRaw || "0", 10);
+      const age = Date.now() - lastFetched;
+      const hasCachedData = Boolean(
+        getStoredValue(localStorage, "clubSiteData") ||
+        getStoredValue(sessionStorage, "clubSiteData")
+      );
+      if (hasCachedData && age < CACHE_TTL_MS) {
+        return; // Use cached data within TTL
+      }
     }
 
     const res = await fetch(CONTENT_URL);

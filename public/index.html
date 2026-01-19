@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
@@ -181,7 +181,8 @@
 			.programs-backdrop {
 				position: absolute;
 				inset: -140px 0 -120px;
-				background: radial-gradient(900px 280px at 10% 0%, rgba(16, 185, 129, 0.18), transparent 65%),
+				background:
+					radial-gradient(900px 280px at 10% 0%, rgba(16, 185, 129, 0.18), transparent 65%),
 					radial-gradient(900px 280px at 90% 15%, rgba(239, 68, 68, 0.14), transparent 70%),
 					linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%);
 				opacity: 0.65;
@@ -213,7 +214,10 @@
 			}
 
 			.news-card {
-				transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+				transition:
+					transform 0.2s ease,
+					box-shadow 0.2s ease,
+					border-color 0.2s ease;
 			}
 			.news-card:hover {
 				transform: translateY(-1px);
@@ -262,14 +266,21 @@
 				color: #f8fafc;
 				text-decoration: none;
 				border: 1px solid rgba(255, 255, 255, 0.08);
-				box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-				transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+				box-shadow:
+					0 18px 40px rgba(0, 0, 0, 0.35),
+					inset 0 1px 0 rgba(255, 255, 255, 0.04);
+				transition:
+					transform 0.35s ease,
+					box-shadow 0.35s ease,
+					border-color 0.35s ease;
 			}
 
 			.program-tile:hover {
 				transform: translateY(-3px);
 				border-color: rgba(16, 185, 129, 0.22);
-				box-shadow: 0 20px 42px rgba(0, 0, 0, 0.4), 0 0 18px rgba(16, 185, 129, 0.05);
+				box-shadow:
+					0 20px 42px rgba(0, 0, 0, 0.4),
+					0 0 18px rgba(16, 185, 129, 0.05);
 			}
 
 			.program-tile__image {
@@ -390,7 +401,9 @@
 				max-height: 100%;
 				object-fit: contain;
 				background: #0a0a0a;
-				transition: transform 0.35s ease, filter 0.35s ease;
+				transition:
+					transform 0.35s ease,
+					filter 0.35s ease;
 			}
 
 			.image-card:hover img {
@@ -438,7 +451,8 @@
 			<div
 				class="absolute inset-0"
 				style="
-					background: radial-gradient(1200px 760px at 50% 12%, rgba(22, 163, 74, 0.12), transparent 58%),
+					background:
+						radial-gradient(1200px 760px at 50% 12%, rgba(22, 163, 74, 0.12), transparent 58%),
 						radial-gradient(1000px 700px at 18% 82%, rgba(239, 68, 68, 0.1), transparent 58%),
 						radial-gradient(860px 640px at 86% 70%, rgba(22, 163, 74, 0.09), transparent 58%),
 						linear-gradient(to bottom, rgba(8, 14, 22, 0.55), rgba(5, 7, 10, 1));
@@ -458,12 +472,6 @@
 
 				<!-- Details -->
 				<div class="parallax-layer absolute inset-0 court-lines" data-depth="0.18" data-mode="drift"></div>
-				<div class="parallax-layer absolute inset-0 shafts" data-depth="0.20" data-mode="float"></div>
-				<div class="parallax-layer absolute inset-0 dust" data-depth="0.30" data-mode="grain"></div>
-
-				<!-- Bokeh smear layers -->
-				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-a" data-depth="0.76" data-mode="smear"></div>
-				<div class="parallax-layer absolute inset-0 bokeh-smear bokeh-b" data-depth="0.86" data-mode="smear"></div>
 
 				<!-- Foreground shards -->
 				<div
@@ -1058,8 +1066,9 @@
 					const homePrograms = hasHomePrograms
 						? home.programs.filter(
 								(program) =>
-									program && (program.title || program.description || program.ctaHref || program.ctaLabel || program.image || program.badge)
-						  )
+									program &&
+									(program.title || program.description || program.ctaHref || program.ctaLabel || program.image || program.badge),
+							)
 						: [];
 					const baseSignUpHref = (joinPage.signUpHref || 'join.html').toString().trim() || 'join.html';
 					const baseJoinHref = baseSignUpHref.split('#')[0] || 'join.html';
@@ -1093,8 +1102,8 @@
 									return `
                   <a class="program-tile" href="${escapeHtml(ctaHref)}">
                     <img class="program-tile__image" src="${escapeHtml(image)}" alt="${escapeHtml(
-										imageAlt
-									)}" loading="lazy" decoding="async" />
+											imageAlt,
+										)}" loading="lazy" decoding="async" />
                     <div class="program-tile__body">
                       <span class="program-tile__kicker">${escapeHtml(badge)}</span>
                       <h3 class="program-tile__title">
@@ -1132,8 +1141,8 @@
 								return `
                 <a class="program-tile" href="${escapeHtml(ctaHref)}">
                   <img class="program-tile__image" src="${escapeHtml(image)}" alt="${escapeHtml(
-									imageAlt
-								)}" loading="lazy" decoding="async" />
+										imageAlt,
+									)}" loading="lazy" decoding="async" />
                   <div class="program-tile__body">
                     <span class="program-tile__kicker">${escapeHtml(badge)}</span>
                     <h3 class="program-tile__title">
@@ -1175,8 +1184,8 @@
 						return `
             <div class="image-card card-hover ${spanClasses}">
               <img src="${photo.src}" alt="${
-							photo.title || 'Featured photo'
-						}" class="w-full h-full object-cover" ${minHeight} loading="lazy" decoding="async" />
+								photo.title || 'Featured photo'
+							}" class="w-full h-full object-cover" ${minHeight} loading="lazy" decoding="async" />
               ${captionBlock}
             </div>
           `;

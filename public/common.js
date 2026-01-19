@@ -800,9 +800,7 @@ function renderAboutDetails() {
               ${mediaMarkup}
             </div>
             <div class="spotlight-body">
-              ${role ? `<span class="spotlight-role">${escapeHtml(role)}</span>` : ''}
-              ${name ? `<h3 class="text-xl font-semibold text-white mt-2">${escapeHtml(name)}</h3>` : ''}
-              ${blurb ? `<p class="text-white/60 mt-3">${formatMultiline(blurb)}</p>` : ''}
+              ${blurb ? `<p class="text-white/60 leading-relaxed">${formatMultiline(blurb)}</p>` : ''}
             </div>
           </article>
         `;

@@ -798,7 +798,7 @@
                 const moreInfoLabel = (stream.moreInfoLabel || "More info").toString();
                 const ctaLabel = stream.ctaLabel || baseSignUpLabel;
                 const ctaHref = (stream.ctaHref || baseSignUpHref || "").trim();
-                const hasCta = !!ctaHref && !hasFaqs;
+                const hasCta = !!ctaHref;
                 const imageSrc = (stream.image || stream.imageSrc || stream.photo || "").toString().trim() || programImages[index % programImages.length];
                 const imageAlt = (stream.imageAlt || stream.badge || stream.title || "Program").toString();
                 const badge = (stream.badge || stream.title || "Program").toString();
